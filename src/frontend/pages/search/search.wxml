@@ -1,0 +1,244 @@
+<view class="search-page">
+  <!-- Search Header -->
+  <view class="search-header">
+    <view class="search-input-wrapper">
+      <view class="search-icon">🔍</view>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="搜索课程、需求、OPC..."
+        value="{{keyword}}"
+        focus="{{true}}"
+        confirm-type="search"
+        bindinput="onInputChange"
+        bindconfirm="onInputConfirm"
+      />
+      <view wx:if="{{keyword}}" class="clear-btn" bindtap="onClearSearch">
+        <text class="clear-icon">✕</text>
+      </view>
+    </view>
+    <view class="search-btn" bindtap="onSearchTap">搜索</view>
+  </view>
+
+  <!-- Default State (Before Search) -->
+  <block wx:if="{{!hasSearched}}">
+    <!-- Trending Searches -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">🔥 热门搜索</text>
+      </view>
+      <view class="trending-list">
+        <view 
+          wx:for="{{trendingSearches}}" 
+          wx:key="keyword"
+          class="trending-item"
+          data-keyword="{{item.keyword}}"
+          bindtap="onTrendingTap"
+        >
+          <view class="trending-rank {{item.rank <= 3 ? 'top-' + item.rank : ''}}">{{item.rank}}</view>
+          <text class="trending-keyword">{{item.keyword}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Recent Searches -->
+    <view class="section" wx:if="{{recentSearches.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">🕐 最近搜索</text>
+        <view class="clear-all" bindtap="clearRecentSearches">
+          <text class="clear-text">清除全部</text>
+        </view>
+      </view>
+      <view class="recent-list">
+        <view 
+          wx:for="{{recentSearches}}" 
+          wx:key="*this"
+          class="recent-item"
+          data-keyword="{{item}}"
+          data-index="{{index}}"
+          bindtap="onRecentTap"
+        >
+          <view class="recent-icon">🕐</view>
+          <text class="recent-keyword">{{item}}</text>
+          <view class="recent-delete" catchtap="onRecentDelete" data-keyword="{{item}}" data-index="{{index}}">
+            <text class="delete-icon">✕</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- Search Results State -->
+  <block wx:else>
+    <!-- Result Tabs -->
+    <view class="result-tabs">
+      <scroll-view class="tabs-scroll" scroll-x="true" show-scrollbar="false">
+        <view class="tabs-list">
+          <view 
+            wx:for="{{resultTabs}}" 
+            wx:key="key"
+            class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onTabChange"
+          >
+            <text class="tab-text">{{item.label}}</text>
+            <view wx:if="{{activeTab === item.key}}" class="tab-indicator"></view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- Results Content -->
+    <view class="results-content">
+      <!-- Loading -->
+      <view wx:if="{{loading && !results.courses.length && !results.orders.length && !results.opcs.length}}" class="loading-state">
+        <view class="loading-spinner"></view>
+        <text class="loading-text">搜索中...</text>
+      </view>
+
+      <!-- Empty State -->
+      <view wx:elif="{{isEmpty}}" class="empty-state">
+        <view class="empty-icon">🔍</view>
+        <text class="empty-title">未找到相关结果</text>
+        <text class="empty-desc">换个关键词试试，或浏览热门搜索</text>
+      </view>
+
+      <!-- Results List -->
+      <block wx:else>
+        <!-- All Results -->
+        <block wx:if="{{activeTab === 'all'}}">
+          <!-- Courses Section -->
+          <view wx:if="{{results.courses.length > 0}}" class="result-section">
+            <view class="result-section-header">
+              <text class="section-label">课程</text>
+              <text class="section-count">{{results.courses.length}}个</text>
+            </view>
+            <view class="result-list">
+              <course-card 
+                wx:for="{{results.courses}}" 
+                wx:key="id"
+                course-id="{{item.id}}"
+                title="{{item.title}}"
+                cover-image="{{item.cover_image}}"
+                provider="{{item.provider}}"
+                price="{{item.price}}"
+                enrollment-count="{{item.enrollment_count}}"
+                rating="{{item.rating}}"
+                bind:tap="onCourseTap"
+              />
+            </view>
+          </view>
+
+          <!-- Orders Section -->
+          <view wx:if="{{results.orders.length > 0}}" class="result-section">
+            <view class="result-section-header">
+              <text class="section-label">需求</text>
+              <text class="section-count">{{results.orders.length}}个</text>
+            </view>
+            <view class="result-list">
+              <order-card 
+                wx:for="{{results.orders}}" 
+                wx:key="id"
+                order-id="{{item.id}}"
+                title="{{item.title}}"
+                category="{{item.category}}"
+                budget="{{item.budget}}"
+                timeline="{{item.timeline}}"
+                status="{{item.status}}"
+                bind:tap="onOrderTap"
+              />
+            </view>
+          </view>
+
+          <!-- OPCs Section -->
+          <view wx:if="{{results.opcs.length > 0}}" class="result-section">
+            <view class="result-section-header">
+              <text class="section-label">OPC</text>
+              <text class="section-count">{{results.opcs.length}}个</text>
+            </view>
+            <view class="result-list">
+              <opc-card 
+                wx:for="{{results.opcs}}" 
+                wx:key="id"
+                user-id="{{item.id}}"
+                name="{{item.name}}"
+                title="{{item.title}}"
+                avatar="{{item.avatar}}"
+                rating="{{item.rating}}"
+                skills="{{item.skills}}"
+                bind:tap="onOpcTap"
+              />
+            </view>
+          </view>
+        </block>
+
+        <!-- Courses Only -->
+        <block wx:if="{{activeTab === 'course'}}">
+          <view wx:if="{{results.courses.length > 0}}" class="result-list">
+            <course-card 
+              wx:for="{{results.courses}}" 
+              wx:key="id"
+              course-id="{{item.id}}"
+              title="{{item.title}}"
+              cover-image="{{item.cover_image}}"
+              provider="{{item.provider}}"
+              price="{{item.price}}"
+              enrollment-count="{{item.enrollment_count}}"
+              rating="{{item.rating}}"
+              bind:tap="onCourseTap"
+            />
+          </view>
+          <view wx:else class="empty-tab-state">
+            <text class="empty-tab-text">暂无相关课程</text>
+          </view>
+        </block>
+
+        <!-- Orders Only -->
+        <block wx:if="{{activeTab === 'order'}}">
+          <view wx:if="{{results.orders.length > 0}}" class="result-list">
+            <order-card 
+              wx:for="{{results.orders}}" 
+              wx:key="id"
+              order-id="{{item.id}}"
+              title="{{item.title}}"
+              category="{{item.category}}"
+              budget="{{item.budget}}"
+              timeline="{{item.timeline}}"
+              status="{{item.status}}"
+              bind:tap="onOrderTap"
+            />
+          </view>
+          <view wx:else class="empty-tab-state">
+            <text class="empty-tab-text">暂无相关需求</text>
+          </view>
+        </block>
+
+        <!-- OPCs Only -->
+        <block wx:if="{{activeTab === 'opc'}}">
+          <view wx:if="{{results.opcs.length > 0}}" class="result-list">
+            <opc-card 
+              wx:for="{{results.opcs}}" 
+              wx:key="id"
+              user-id="{{item.id}}"
+              name="{{item.name}}"
+              title="{{item.title}}"
+              avatar="{{item.avatar}}"
+              rating="{{item.rating}}"
+              skills="{{item.skills}}"
+              bind:tap="onOpcTap"
+            />
+          </view>
+          <view wx:else class="empty-tab-state">
+            <text class="empty-tab-text">暂无相关OPC</text>
+          </view>
+        </block>
+
+        <!-- Load More -->
+        <view wx:if="{{loading}}" class="load-more">
+          <view class="loading-spinner small"></view>
+          <text class="load-more-text">加载更多...</text>
+        </view>
+      </block>
+    </view>
+  </block>
+</view>

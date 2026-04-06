@@ -1,0 +1,29 @@
+<!-- Empty State Component -->
+<view class="empty-state">
+  <!-- Image -->
+  <view class="empty-image">
+    <image 
+      wx:if="{{imageSrc}}" 
+      class="empty-image-src" 
+      src="{{imageSrc}}" 
+      mode="aspectFit"
+    />
+    <view wx:else class="empty-image-placeholder">{{imageEmoji}}</view>
+  </view>
+  
+  <!-- Title -->
+  <view class="empty-title" wx:if="{{title}}">{{title}}</view>
+  
+  <!-- Description -->
+  <view class="empty-description" wx:if="{{description}}">{{description}}</view>
+  
+  <!-- Action Button -->
+  <view 
+    wx:if="{{buttonText}}" 
+    class="empty-action" 
+    hover-class="empty-action-hover"
+    bindtap="onButtonTap"
+  >
+    {{buttonText}}
+  </view>
+</view>

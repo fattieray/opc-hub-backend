@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "搜索",
+  "usingComponents": {
+    "course-card": "/components/course-card/course-card",
+    "order-card": "/components/order-card/order-card",
+    "opc-card": "/components/opc-card/opc-card"
+  },
+  "enablePullDownRefresh": false
+}

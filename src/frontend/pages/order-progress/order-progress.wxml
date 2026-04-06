@@ -1,0 +1,160 @@
+<!-- Order Progress Page - D4 -->
+<view class="order-progress-page">
+  <!-- Loading State -->
+  <block wx:if="{{isLoading}}">
+    <view class="skeleton-container">
+      <skeleton-loading type="detail"/>
+    </view>
+  </block>
+
+  <!-- Content -->
+  <block wx:elif="{{assignment}}">
+    <scroll-view class="progress-container" scroll-y>
+      <!-- Assignment Header -->
+      <view class="header-card">
+        <view class="header-title">{{assignment.order.title}}</view>
+        <view class="header-status">
+          <tag type="status" text="{{statusText}}" color="{{statusColor}}"/>
+        </view>
+        <view class="header-partner">
+          <image class="partner-avatar" src="{{partner.avatar || '/assets/icons/default-avatar.png'}}"/>
+          <view class="partner-info">
+            <view class="partner-label">{{isOPC ? '发布方' : 'OPC'}}</view>
+            <view class="partner-name">{{partner.name}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- Escrow Status Card -->
+      <view class="escrow-card" wx:if="{{escrowData}}">
+        <view class="escrow-header">
+          <text class="escrow-icon">🔒</text>
+          <text class="escrow-title">资金托管状态</text>
+        </view>
+        <view class="escrow-amount-row">
+          <text class="escrow-label">托管金额</text>
+          <text class="escrow-amount">¥{{escrowData.held}}</text>
+        </view>
+        <view class="escrow-release-progress">
+          <text class="release-label">释放进度</text>
+          <view class="release-bar">
+            <view class="release-fill" style="width: {{escrowData.releasePercent}}%;"></view>
+          </view>
+          <text class="release-value">{{escrowData.released}}/{{escrowData.total}}</text>
+        </view>
+      </view>
+
+      <!-- Check-in Reminder Banner -->
+      <view class="checkin-reminder" wx:if="{{showCheckinReminder}}" bindtap="onGoCheckin">
+        <text class="reminder-icon">📝</text>
+        <text class="reminder-text">今日尚未打卡，点击去打卡</text>
+        <text class="reminder-arrow">→</text>
+      </view>
+
+      <!-- Milestone Timeline -->
+      <view class="timeline-card">
+        <view class="card-title">项目里程碑</view>
+        <view class="timeline">
+          <block wx:for="{{milestones}}" wx:key="id">
+            <view class="timeline-item {{item.status}}">
+              <!-- Timeline Node -->
+              <view class="timeline-node">
+                <view class="node-dot"></view>
+                <view class="node-line" wx:if="{{index < milestones.length - 1}}"></view>
+              </view>
+              
+              <!-- Timeline Content -->
+              <view class="timeline-content">
+                <view class="milestone-header">
+                  <view class="milestone-title">{{item.title}}</view>
+                  <tag type="status" text="{{item.statusText}}" color="{{item.statusColor}}"/>
+                </view>
+                <view class="milestone-desc">{{item.description}}</view>
+                <view class="milestone-date">截止日期：{{item.formattedDueDate}}</view>
+                
+                <!-- Deliverables (if submitted) -->
+                <view class="deliverables" wx:if="{{item.deliverables && item.deliverables.length > 0}}">
+                  <view class="deliverables-title">交付物</view>
+                  <view class="deliverables-list">
+                    <block wx:for="{{item.deliverables}}" wx:for-item="file" wx:key="url">
+                      <view class="deliverable-item">
+                        <text class="file-icon">📄</text>
+                        <text class="file-name">{{file.name}}</text>
+                      </view>
+                    </block>
+                  </view>
+                </view>
+                
+                <!-- Actions -->
+                <view class="milestone-actions" wx:if="{{item.status === 'submitted'}}">
+                  <!-- For Enterprise: Review buttons -->
+                  <block wx:if="{{!isOPC}}">
+                    <view class="action-btn-group">
+                      <view class="action-btn reject" bindtap="onRejectMilestone" data-id="{{item.id}}">驳回</view>
+                      <view class="action-btn approve" bindtap="onApproveMilestone" data-id="{{item.id}}">通过</view>
+                    </view>
+                  </block>
+                </view>
+                
+                <view class="milestone-actions" wx:if="{{item.status === 'pending' && isOPC && item.isCurrent}}">
+                  <!-- For OPC: Submit button -->
+                  <view class="action-btn submit" bindtap="onSubmitMilestone" data-id="{{item.id}}">提交交付</view>
+                </view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+      
+      <view class="bottom-padding"></view>
+    </scroll-view>
+
+    <!-- Bottom Action Bar -->
+    <view class="action-bar safe-area-bottom" wx:if="{{currentMilestone}}">
+      <view class="action-btn primary" bindtap="onSubmitMilestone" data-id="{{currentMilestone.id}}">
+        {{isOPC ? '提交里程碑' : '待审核交付'}}
+      </view>
+    </view>
+  </block>
+</view>
+
+<!-- Submit Bottom Sheet -->
+<bottom-sheet 
+  visible="{{showSubmitSheet}}"
+  title="提交交付物"
+  height="600rpx"
+  bind:close="closeSubmitSheet"
+>
+  <view class="submit-form">
+    <view class="form-item">
+      <view class="form-label">交付说明</view>
+      <textarea 
+        class="form-textarea"
+        placeholder="请描述交付内容..."
+        value="{{submitNote}}"
+        bindinput="onSubmitNoteInput"
+      />
+    </view>
+    <view class="form-item">
+      <view class="form-label">上传文件</view>
+      <file-upload 
+        id="fileUpload"
+        accept="all"
+        max-count="5"
+        bind:change="onFilesChange"
+      />
+    </view>
+    <view class="submit-btn" bindtap="confirmSubmit">确认提交</view>
+  </view>
+</bottom-sheet>
+
+<!-- Approve/Reject Modal -->
+<modal 
+  visible="{{showApproveModal}}"
+  title="{{modalTitle}}"
+  content="{{modalContent}}"
+  confirmText="{{modalConfirmText}}"
+  showCancel="{{modalShowCancel}}"
+  bind:confirm="confirmAction"
+  bind:cancel="cancelAction"
+/>

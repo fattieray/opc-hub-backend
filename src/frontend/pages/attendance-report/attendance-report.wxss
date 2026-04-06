@@ -1,0 +1,357 @@
+/* Attendance Report Page */
+.attendance-report-page {
+  min-height: 100vh;
+  background: var(--bg-page);
+  padding-bottom: var(--space-8);
+}
+
+/* Group Header */
+.group-header {
+  background: var(--bg-card);
+  padding: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.group-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.rule-info {
+  display: flex;
+  align-items: center;
+}
+
+.rule-icon {
+  font-size: var(--font-size-sm);
+  margin-right: var(--space-2);
+}
+
+.rule-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+/* Rate Section */
+.rate-section {
+  background: var(--bg-card);
+  padding: var(--space-6) var(--space-4);
+  margin-bottom: var(--space-2);
+  text-align: center;
+}
+
+.rate-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: var(--space-4);
+}
+
+.rate-circle-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-3);
+}
+
+.rate-circle {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--color-success) 0%,
+    var(--color-success) var(--rate),
+    var(--color-gray-200) var(--rate),
+    var(--color-gray-200) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.rate-circle::before {
+  content: '';
+  position: absolute;
+  width: 160rpx;
+  height: 160rpx;
+  background: var(--bg-card);
+  border-radius: 50%;
+}
+
+.rate-value {
+  position: relative;
+  z-index: 1;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+
+.rate-status-text {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.rate-status-text.good {
+  color: var(--color-success);
+}
+
+.rate-status-text.warning {
+  color: var(--color-warning);
+}
+
+/* Member Section */
+.member-section {
+  background: var(--bg-card);
+  padding: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.section-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.member-count,
+.verification-count {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+/* Member List */
+.member-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.member-row {
+  display: flex;
+  align-items: center;
+  padding: var(--space-3) 0;
+  border-bottom: 1rpx solid var(--color-gray-100);
+}
+
+.member-row:last-child {
+  border-bottom: none;
+}
+
+.member-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-200);
+  margin-right: var(--space-3);
+}
+
+.member-info {
+  flex: 1;
+}
+
+.member-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-1);
+}
+
+.member-name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin-right: var(--space-2);
+}
+
+.leader-badge {
+  background: linear-gradient(135deg, #F5A623 0%, #FFD080 100%);
+  padding: 2rpx 12rpx;
+  border-radius: var(--radius-sm);
+}
+
+.leader-badge-text {
+  font-size: var(--font-size-xs);
+  color: var(--text-inverse);
+  font-weight: var(--font-weight-medium);
+}
+
+.member-stats {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.member-rate {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  margin-right: var(--space-3);
+}
+
+.member-status {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.member-status.normal {
+  background: var(--color-success-bg);
+}
+
+.member-status.normal .status-text {
+  color: var(--color-success);
+}
+
+.member-status.warning {
+  background: var(--color-warning-bg);
+}
+
+.member-status.warning .status-text {
+  color: var(--color-warning);
+}
+
+.member-status.danger {
+  background: var(--color-error-bg);
+}
+
+.member-status.danger .status-text {
+  color: var(--color-error);
+}
+
+.status-text {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Verification Section */
+.verification-section {
+  background: var(--bg-card);
+  padding: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.verification-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.verification-item {
+  padding: var(--space-3);
+  background: var(--color-gray-50);
+  border-radius: var(--radius-md);
+}
+
+.verification-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.verification-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-200);
+  margin-right: var(--space-3);
+}
+
+.verification-user {
+  flex: 1;
+}
+
+.verification-name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  display: block;
+}
+
+.verification-date {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+}
+
+.verification-notes {
+  padding: var(--space-3);
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-3);
+}
+
+.notes-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+.verification-actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.action-btn {
+  flex: 1;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+}
+
+.action-btn.approve {
+  background: var(--color-success-bg);
+}
+
+.action-btn.approve .action-btn-text {
+  color: var(--color-success);
+}
+
+.action-btn.reject {
+  background: var(--color-error-bg);
+}
+
+.action-btn.reject .action-btn-text {
+  color: var(--color-error);
+}
+
+.action-btn.secondary {
+  background: var(--color-gray-100);
+}
+
+.action-btn.secondary .action-btn-text {
+  color: var(--text-secondary);
+}
+
+.action-btn-text {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Action Section */
+.action-section {
+  padding: var(--space-4);
+}
+
+.action-section .action-btn {
+  height: 88rpx;
+  background: var(--color-gray-100);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-section .action-btn-text {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+}
+
+/* Bottom Padding */
+.bottom-padding {
+  height: var(--space-8);
+}

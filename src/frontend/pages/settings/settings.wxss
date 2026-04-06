@@ -1,0 +1,224 @@
+/* Settings Page */
+.settings-page {
+  min-height: 100vh;
+  background: var(--bg-page);
+  padding-bottom: 160rpx;
+}
+
+/* Loading State */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid var(--color-gray-200);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+}
+
+/* Section */
+.section {
+  margin-bottom: var(--space-4);
+  background: var(--bg-card);
+  padding: var(--space-4) 0;
+}
+
+.section-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-tertiary);
+  padding: 0 var(--space-5);
+  margin-bottom: var(--space-3);
+}
+
+/* Form Item */
+.form-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1rpx solid var(--color-gray-100);
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.form-value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.arrow-icon {
+  font-size: var(--font-size-xl);
+  color: var(--text-tertiary);
+}
+
+/* Avatar Item */
+.avatar-item {
+  padding: var(--space-3) var(--space-5);
+}
+
+.avatar-value {
+  gap: var(--space-3);
+}
+
+.avatar-preview {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: var(--color-gray-200);
+}
+
+/* Form Input */
+.form-input {
+  flex: 1;
+  text-align: right;
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  margin-left: var(--space-4);
+}
+
+.form-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Phone Text */
+.phone-text {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+}
+
+/* Bio Item */
+.bio-item {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.form-textarea {
+  width: 100%;
+  height: 160rpx;
+  background: var(--color-gray-100);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+.form-textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Toggle Item */
+.toggle-item {
+  align-items: flex-start;
+}
+
+.toggle-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+}
+
+.toggle-desc {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+}
+
+.form-switch {
+  transform: scale(0.9);
+}
+
+/* Action Item */
+.action-item {
+  cursor: pointer;
+}
+
+.action-item:active {
+  background: var(--color-gray-50);
+}
+
+.logout-item {
+  justify-content: center;
+}
+
+.logout-text {
+  color: var(--color-error);
+}
+
+/* Save Section */
+.save-section {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-card);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1rpx solid var(--color-gray-200);
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.save-btn {
+  width: 100%;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-gray-300);
+  border-radius: var(--radius-lg);
+  transition: background-color var(--duration-fast);
+}
+
+.save-btn.active {
+  background: var(--color-primary);
+}
+
+.save-btn.disabled {
+  opacity: 0.6;
+}
+
+.save-btn.saving {
+  opacity: 0.8;
+}
+
+.save-text {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-inverse);
+}
+
+/* Safe Area */
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}

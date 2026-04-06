@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "职业报告",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "course-card": "../../components/course-card/course-card",
+    "custom-button": "../../components/custom-button/custom-button"
+  }
+}

@@ -1,0 +1,60 @@
+/* Empty State Component */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-6);
+}
+
+/* Image */
+.empty-image {
+  margin-bottom: var(--space-6);
+}
+
+.empty-image-src {
+  width: 240rpx;
+  height: 240rpx;
+}
+
+.empty-image-placeholder {
+  font-size: 120rpx;
+  line-height: 1;
+}
+
+/* Title */
+.empty-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+  text-align: center;
+}
+
+/* Description */
+.empty-description {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: var(--line-height-relaxed);
+  max-width: 480rpx;
+  margin-bottom: var(--space-6);
+}
+
+/* Action Button */
+.empty-action {
+  padding: var(--space-3) var(--space-8);
+  background: var(--gradient-primary);
+  color: var(--text-inverse);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-full);
+  transition: transform var(--duration-fast) var(--ease-default),
+              box-shadow var(--duration-fast) var(--ease-default);
+}
+
+.empty-action:active,
+.empty-action-hover {
+  transform: scale(0.96);
+  box-shadow: var(--shadow-sm);
+}

@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "学习",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "course-card": "../../components/course-card/course-card",
+    "progress-bar": "../../components/progress-bar/progress-bar",
+    "custom-button": "../../components/custom-button/custom-button",
+    "group-buy-card": "../../components/group-buy-card/group-buy-card"
+  }
+}

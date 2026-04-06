@@ -1,0 +1,65 @@
+<view class="role-select-page">
+  <!-- Navigation Bar -->
+  <navigation-bar title="选择你的身份" showBack="{{false}}" bgColor="transparent"/>
+  
+  <!-- Content -->
+  <view class="role-content">
+    <!-- Title Section -->
+    <view class="title-section">
+      <text class="main-title">选择你的身份</text>
+      <text class="sub-title">选择后将决定你在 OPC Hub 的主要体验</text>
+    </view>
+    
+    <!-- Role Cards -->
+    <view class="role-cards">
+      <!-- Learner Card -->
+      <view 
+        class="role-card {{selectedRole === 'learner' ? 'role-selected' : ''}}"
+        data-role="learner"
+        bindtap="onSelectRole"
+      >
+        <view class="card-icon learner-icon">
+          <view class="icon-inner">📚</view>
+        </view>
+        <view class="card-content">
+          <text class="card-title">我想学习技能</text>
+          <text class="card-desc">浏览课程、参与测评、提升专业能力</text>
+        </view>
+        <view class="card-check" wx:if="{{selectedRole === 'learner'}}">
+          <view class="check-icon">✓</view>
+        </view>
+      </view>
+      
+      <!-- Enterprise Card -->
+      <view 
+        class="role-card {{selectedRole === 'enterprise' ? 'role-selected' : ''}}"
+        data-role="enterprise"
+        bindtap="onSelectRole"
+      >
+        <view class="card-icon enterprise-icon">
+          <view class="icon-inner">💼</view>
+        </view>
+        <view class="card-content">
+          <text class="card-title">我需要专业服务</text>
+          <text class="card-desc">发布需求、寻找专家、完成项目</text>
+        </view>
+        <view class="card-check" wx:if="{{selectedRole === 'enterprise'}}">
+          <view class="check-icon">✓</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- Bottom Action -->
+  <view class="bottom-action safe-area-bottom">
+    <custom-button
+      text="确认"
+      type="primary"
+      size="large"
+      block="true"
+      disabled="{{!selectedRole}}"
+      loading="{{isLoading}}"
+      bind:tap="onConfirm"
+    />
+  </view>
+</view>

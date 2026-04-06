@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "需求大厅",
+  "usingComponents": {
+    "order-card": "/components/order-card/order-card",
+    "empty-state": "/components/empty-state/empty-state",
+    "skeleton-loading": "/components/skeleton-loading/skeleton-loading",
+    "group-buy-card": "/components/group-buy-card/group-buy-card"
+  }
+}

@@ -1,0 +1,82 @@
+<!-- Enterprise Management Page - G2 -->
+<view class="enterprise-page">
+  <!-- Header -->
+  <view class="page-header">
+    <view class="header-title">我的企业</view>
+    <view class="header-subtitle">{{enterprise.name}}</view>
+  </view>
+
+  <!-- Stats Cards -->
+  <view class="stats-section">
+    <view class="stats-grid">
+      <view class="stat-card" bindtap="navigateToOrders" data-status="published">
+        <view class="stat-value">{{stats.publishedOrders}}</view>
+        <view class="stat-label">发布的需求</view>
+      </view>
+      <view class="stat-card" bindtap="navigateToOrders" data-status="in_progress">
+        <view class="stat-value">{{stats.activeProjects}}</view>
+        <view class="stat-label">进行中的项目</view>
+      </view>
+      <view class="stat-card" bindtap="navigateToApplications">
+        <view class="stat-value">{{stats.pendingApplications}}</view>
+        <view class="stat-label">待审核申请</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{stats.completedProjects}}</view>
+        <view class="stat-label">已完成项目</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Quick Actions -->
+  <view class="actions-section">
+    <view class="section-title">快捷操作</view>
+    <view class="actions-grid">
+      <view class="action-item" bindtap="publishDemand">
+        <view class="action-icon">📝</view>
+        <view class="action-text">发布需求</view>
+      </view>
+      <view class="action-item" bindtap="navigateToApplications">
+        <view class="action-icon">👥</view>
+        <view class="action-text">查看申请</view>
+      </view>
+      <view class="action-item" bindtap="navigateToProjects">
+        <view class="action-icon">📊</view>
+        <view class="action-text">项目管理</view>
+      </view>
+      <view class="action-item" bindtap="navigateToStats">
+        <view class="action-icon">📈</view>
+        <view class="action-text">数据统计</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Recent Orders -->
+  <view class="orders-section">
+    <view class="section-header">
+      <view class="section-title">最近的需求</view>
+      <view class="section-more" bindtap="navigateToOrders">查看全部</view>
+    </view>
+    
+    <view class="orders-list" wx:if="{{recentOrders.length > 0}}">
+      <block wx:for="{{recentOrders}}" wx:key="id">
+        <order-card 
+          order-id="{{item.id}}"
+          title="{{item.title}}"
+          category="{{item.category}}"
+          budget="{{item.budget}}"
+          timeline="{{item.timeline}}"
+          status="{{item.status}}"
+          skills="{{item.skills}}"
+          application-count="{{item.applicationCount}}"
+          bind:tap="onOrderTap"
+        />
+      </block>
+    </view>
+    
+    <view class="empty-orders" wx:else>
+      <text class="empty-text">暂无发布的需求</text>
+      <view class="publish-btn" bindtap="publishDemand">发布需求</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "tag": "../tag/tag",
+    "progress-bar": "../progress-bar/progress-bar"
+  }
+}

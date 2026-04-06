@@ -1,0 +1,22 @@
+<view 
+  class="tag tag-{{type}} tag-{{color}} {{closable ? 'tag-closable' : ''}} {{className}}"
+  style="{{customStyle}}"
+  bindtap="onTap"
+>
+  <!-- Status Dot (for status type) -->
+  <view wx:if="{{type === 'status' && showDot}}" class="tag-dot"></view>
+  
+  <!-- Icon (optional) -->
+  <image wx:if="{{icon}}" class="tag-icon" src="{{icon}}" mode="aspectFit"/>
+  
+  <!-- Text -->
+  <text class="tag-text">{{text}}</text>
+  
+  <!-- Close Button -->
+  <view wx:if="{{closable}}" class="tag-close" catchtap="onClose">
+    <view class="close-icon">
+      <view class="close-line"></view>
+      <view class="close-line"></view>
+    </view>
+  </view>
+</view>

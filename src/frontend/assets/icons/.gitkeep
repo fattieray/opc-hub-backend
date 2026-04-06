@@ -1,0 +1,25 @@
+# Icons Directory
+
+This directory contains tab bar icons and other assets for the OPC Hub WeChat Mini Program.
+
+## Tab Bar Icons Required
+
+The following icons should be placed in this directory:
+
+### Tab Icons (81px x 81px @2x recommended)
+- `tab-home.png` - Home/Discover tab (inactive)
+- `tab-home-active.png` - Home/Discover tab (active)
+- `tab-learn.png` - Learning tab (inactive)
+- `tab-learn-active.png` - Learning tab (active)
+- `tab-order.png` - Orders tab (inactive)
+- `tab-order-active.png` - Orders tab (active)
+- `tab-ai.png` - AI Assistant tab (inactive)
+- `tab-ai-active.png` - AI Assistant tab (active)
+- `tab-profile.png` - Profile tab (inactive)
+- `tab-profile-active.png` - Profile tab (active)
+
+### Icon Style Guidelines
+- Style: Rounded line icons with 2px stroke weight
+- Inactive color: #9E9E9E (gray)
+- Active color: #FF4059 (coral primary)
+- Format: PNG with transparency

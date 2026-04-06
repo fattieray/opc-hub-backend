@@ -1,0 +1,85 @@
+<!-- Assessment Entry Page -->
+<view class="assessment-entry-page">
+  <!-- Custom Navigation Bar -->
+  <navigation-bar 
+    title="职业测评" 
+    showBack="{{true}}"
+    bind:back="onBackTap"
+  />
+
+  <!-- Page Content -->
+  <view class="page-content" style="padding-top: {{statusBarHeight + 88}}rpx;">
+    <!-- Hero Section -->
+    <view class="hero-section">
+      <view class="hero-illustration">
+        <view class="hero-icon">🎯</view>
+      </view>
+      <view class="hero-title">{{introData.title || '发现你的职业方向'}}</view>
+      <view class="hero-subtitle">{{introData.subtitle || '通过AI智能评估，获得专属职业发展建议'}}</view>
+    </view>
+
+    <!-- Feature List -->
+    <view class="features-section">
+      <view class="feature-item">
+        <view class="feature-icon">🎯</view>
+        <view class="feature-content">
+          <view class="feature-title">5分钟快速评估</view>
+          <view class="feature-desc">5 stages of professional evaluation</view>
+        </view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">📊</view>
+        <view class="feature-content">
+          <view class="feature-title">技能雷达图</view>
+          <view class="feature-desc">Visual skill analysis across 5 dimensions</view>
+        </view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">🗺️</view>
+        <view class="feature-content">
+          <view class="feature-title">个性化学习路径</view>
+          <view class="feature-desc">AI-recommended courses based on your profile</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Assessment Overview Card -->
+    <view class="overview-card card">
+      <view class="overview-title">评估概览</view>
+      <view class="overview-items">
+        <view class="overview-item">
+          <view class="overview-icon">⏱️</view>
+          <view class="overview-label">评估时长</view>
+          <view class="overview-value">{{introData.duration || '约10分钟'}}</view>
+        </view>
+        <view class="overview-divider"></view>
+        <view class="overview-item">
+          <view class="overview-icon">📋</view>
+          <view class="overview-label">评估阶段</view>
+          <view class="overview-value">{{introData.stages || 5}}个阶段</view>
+        </view>
+        <view class="overview-divider"></view>
+        <view class="overview-item">
+          <view class="overview-icon">📄</view>
+          <view class="overview-label">输出结果</view>
+          <view class="overview-value">{{introData.output || '职业报告 + 学习路径'}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Action Buttons -->
+    <view class="action-section">
+      <custom-button 
+        text="开始评估" 
+        type="primary" 
+        size="large" 
+        block="{{true}}"
+        loading="{{isLoading}}"
+        bind:tap="onStartAssessment"
+      />
+      <view class="skip-link" bindtap="onSkipAssessment">
+        跳过，稍后再做
+      </view>
+    </view>
+  </view>
+</view>

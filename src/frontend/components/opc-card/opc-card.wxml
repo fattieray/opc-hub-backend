@@ -1,0 +1,65 @@
+<view class="opc-card" bindtap="onTap">
+  <!-- Online Status Indicator -->
+  <view class="opc-online-status" wx:if="{{isOnline}}"></view>
+  
+  <!-- Header: Avatar & Basic Info -->
+  <view class="opc-header">
+    <view class="opc-avatar-wrapper" bindtap="onAvatarTap">
+      <image 
+        class="opc-avatar" 
+        src="{{avatar || '/assets/icons/default-avatar.png'}}" 
+        mode="aspectFill"
+        binderror="onImageError"
+      />
+      <view class="opc-verified-badge" wx:if="{{isVerified}}">
+        <text class="verified-icon">✓</text>
+      </view>
+    </view>
+    
+    <view class="opc-info">
+      <view class="opc-name-row">
+        <text class="opc-name">{{name}}</text>
+      </view>
+      <view class="opc-title" wx:if="{{title}}">
+        <text class="title-text">{{title}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- Rating -->
+  <view class="opc-rating" wx:if="{{rating > 0}}">
+    <view class="rating-stars">
+      <block wx:for="{{displayRating}}" wx:key="index">
+        <view class="star {{item}}"></view>
+      </block>
+    </view>
+    <text class="rating-score">{{rating}}</text>
+    <text class="rating-count" wx:if="{{ratingCount > 0}}">({{ratingCount}})</text>
+  </view>
+  
+  <!-- Skills -->
+  <view class="opc-skills" wx:if="{{displaySkills.length > 0}}">
+    <block wx:for="{{displaySkills}}" wx:key="index" wx:for-item="skill">
+      <tag 
+        type="skill" 
+        text="{{skill}}" 
+        color="blue"
+        bindtap="onSkillTap"
+        data-skill="{{skill}}"
+      />
+    </block>
+  </view>
+  
+  <!-- Stats -->
+  <view class="opc-stats">
+    <view class="stat-item" wx:if="{{completedOrders > 0}}">
+      <text class="stat-value">{{formattedCompletedOrders}}</text>
+      <text class="stat-label">完成订单</text>
+    </view>
+    <view class="stat-divider" wx:if="{{completedOrders > 0 && responseRate > 0}}"></view>
+    <view class="stat-item" wx:if="{{responseRate > 0}}">
+      <text class="stat-value">{{formattedResponseRate}}</text>
+      <text class="stat-label">响应率</text>
+    </view>
+  </view>
+</view>

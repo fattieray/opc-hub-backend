@@ -1,0 +1,117 @@
+<view class="video-player-page">
+  <!-- Custom Navigation Bar -->
+  <navigation-bar 
+    title="{{lesson.title || '课程学习'}}" 
+    showBack="{{true}}"
+    bgColor="rgba(0, 0, 0, 0.8)"
+  />
+
+  <!-- Video Player Section -->
+  <view class="video-section">
+    <video
+      id="courseVideo"
+      class="video-player"
+      src="{{lesson.videoUrl}}"
+      poster="{{lesson.poster}}"
+      controls
+      enable-progress-gesture
+      show-center-play-btn
+      show-play-btn
+      object-fit="contain"
+      bindplay="onVideoPlay"
+      bindpause="onVideoPause"
+      bindended="onVideoEnded"
+      bindtimeupdate="onTimeUpdate"
+      binderror="onVideoError"
+    ></video>
+  </view>
+
+  <!-- Loading State -->
+  <view class="loading-state" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- Content Section -->
+  <block wx:if="{{!isLoading && lesson}}">
+    <!-- Lesson Info -->
+    <view class="lesson-info-section">
+      <view class="info-header">
+        <view class="lesson-navigation">
+          <view 
+            class="nav-btn {{!hasPrevLesson ? 'disabled' : ''}}" 
+            bindtap="onPrevLesson"
+          >
+            <text class="nav-icon">‹</text>
+            <text class="nav-text">上一节</text>
+          </view>
+          <view class="lesson-index">
+            <text class="current-index">{{currentLessonIndex + 1}}</text>
+            <text class="total-count">/{{lessons.length}}</text>
+          </view>
+          <view 
+            class="nav-btn {{!hasNextLesson ? 'disabled' : ''}}" 
+            bindtap="onNextLesson"
+          >
+            <text class="nav-text">下一节</text>
+            <text class="nav-icon">›</text>
+          </view>
+        </view>
+        <text class="lesson-title">{{lesson.title}}</text>
+        <text class="lesson-desc" wx:if="{{lesson.description}}">{{lesson.description}}</text>
+      </view>
+
+      <!-- Complete Button -->
+      <view class="complete-section">
+        <custom-button 
+          text="{{lesson.isCompleted ? '已完成' : '标记为完成'}}" 
+          type="{{lesson.isCompleted ? 'secondary' : 'primary'}}" 
+          size="medium"
+          disabled="{{lesson.isCompleted}}"
+          leftIcon="{{lesson.isCompleted ? '' : '/assets/icons/check.png'}}"
+          bindtap="onMarkComplete"
+        />
+      </view>
+    </view>
+
+    <!-- Lesson List Toggle -->
+    <view class="lesson-list-toggle" bindtap="onToggleLessonList">
+      <text class="toggle-text">课程目录</text>
+      <text class="toggle-icon {{showLessonList ? 'open' : ''}}">▼</text>
+    </view>
+
+    <!-- Collapsible Lesson List -->
+    <view class="lesson-list-section {{showLessonList ? 'open' : ''}}">
+      <scroll-view scroll-y class="lesson-list-scroll">
+        <view class="lesson-list">
+          <view 
+            class="lesson-item {{item.id === lesson.id ? 'current' : ''}} {{item.isCompleted ? 'completed' : ''}} {{item.isLocked ? 'locked' : ''}}" 
+            wx:for="{{lessons}}" 
+            wx:key="id"
+            bindtap="onLessonSelect"
+            data-index="{{index}}"
+          >
+            <view class="item-status">
+              <view class="status-icon" wx:if="{{item.isCompleted}}">✓</view>
+              <view class="status-icon" wx:elif="{{item.isLocked}}">🔒</view>
+              <view class="status-icon current" wx:elif="{{item.id === lesson.id}}">▶</view>
+              <view class="status-number" wx:else>{{index + 1}}</view>
+            </view>
+            <view class="item-content">
+              <text class="item-title">{{item.title}}</text>
+              <view class="item-meta">
+                <text class="item-duration" wx:if="{{item.duration}}">{{item.formattedDuration}}</text>
+                <progress-bar 
+                  wx:if="{{!item.isLocked && item.progress > 0 && item.id !== lesson.id}}"
+                  percent="{{item.progress}}" 
+                  height="4"
+                  showLabel="{{false}}"
+                />
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </block>
+</view>

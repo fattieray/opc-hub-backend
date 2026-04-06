@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "发起拼团",
+  "usingComponents": {
+    "chat-bubble": "/components/chat-bubble/chat-bubble",
+    "quick-reply": "/components/quick-reply/quick-reply",
+    "step-indicator": "/components/step-indicator/step-indicator",
+    "modal": "/components/modal/modal",
+    "tag": "/components/tag/tag"
+  }
+}

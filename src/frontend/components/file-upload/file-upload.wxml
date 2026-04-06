@@ -1,0 +1,42 @@
+<!-- File Upload Component -->
+<view class="file-upload">
+  <!-- File List -->
+  <view class="file-list" wx:if="{{files.length > 0}}">
+    <block wx:for="{{files}}" wx:key="id">
+      <view class="file-item">
+        <!-- Image Preview -->
+        <image 
+          wx:if="{{item.type === 'image'}}" 
+          class="file-preview-image" 
+          src="{{item.url}}" 
+          mode="aspectFill"
+          bindtap="onPreview"
+          data-url="{{item.url}}"
+        />
+        <!-- File Icon -->
+        <view wx:else class="file-preview-file">
+          <view class="file-icon">📄</view>
+          <text class="file-name">{{item.name}}</text>
+        </view>
+        <!-- Delete Button -->
+        <view class="file-delete" catchtap="onDelete" data-index="{{index}}">
+          <view class="delete-icon">×</view>
+        </view>
+        <!-- Upload Progress -->
+        <view wx:if="{{item.uploading}}" class="file-uploading">
+          <view class="upload-progress" style="width: {{item.progress || 0}}%"></view>
+        </view>
+      </view>
+    </block>
+  </view>
+  
+  <!-- Upload Button -->
+  <view 
+    wx:if="{{files.length < maxCount}}" 
+    class="upload-btn" 
+    bindtap="onChooseFile"
+  >
+    <view class="upload-icon">+</view>
+    <text class="upload-text">{{uploadText}}</text>
+  </view>
+</view>

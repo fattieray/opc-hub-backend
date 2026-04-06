@@ -1,0 +1,177 @@
+<view class="settings-page">
+  <!-- Loading State -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:else>
+    <!-- Profile Edit Section -->
+    <view class="section">
+      <view class="section-title">个人资料</view>
+      
+      <!-- Avatar -->
+      <view class="form-item avatar-item" bindtap="onChangeAvatar">
+        <text class="form-label">头像</text>
+        <view class="form-value avatar-value">
+          <image 
+            class="avatar-preview" 
+            src="{{userInfo.avatar || '/assets/icons/default-avatar.png'}}" 
+            mode="aspectFill"
+          />
+          <text class="arrow-icon">›</text>
+        </view>
+      </view>
+      
+      <!-- Nickname -->
+      <view class="form-item">
+        <text class="form-label">昵称</text>
+        <input 
+          class="form-input"
+          type="text"
+          placeholder="请输入昵称"
+          value="{{userInfo.nickname}}"
+          maxlength="20"
+          bindinput="onNicknameInput"
+        />
+      </view>
+      
+      <!-- Phone (display only) -->
+      <view class="form-item">
+        <text class="form-label">手机号</text>
+        <view class="form-value">
+          <text class="phone-text">{{phoneDisplay || '未绑定'}}</text>
+        </view>
+      </view>
+      
+      <!-- Bio -->
+      <view class="form-item bio-item">
+        <text class="form-label">个人简介</text>
+        <textarea 
+          class="form-textarea"
+          placeholder="介绍一下自己..."
+          value="{{userInfo.bio}}"
+          maxlength="200"
+          bindinput="onBioInput"
+        />
+      </view>
+    </view>
+
+    <!-- Preferences Section -->
+    <view class="section">
+      <view class="section-title">偏好设置</view>
+      
+      <!-- Notification Toggle -->
+      <view class="form-item toggle-item">
+        <view class="toggle-info">
+          <text class="form-label">接收通知</text>
+          <text class="toggle-desc">接收推送通知和消息提醒</text>
+        </view>
+        <switch 
+          class="form-switch"
+          checked="{{preferences.notificationEnabled}}"
+          data-key="notificationEnabled"
+          bindchange="onPreferenceToggle"
+          color="#FF4059"
+        />
+      </view>
+      
+      <!-- Email Notification -->
+      <view class="form-item toggle-item">
+        <view class="toggle-info">
+          <text class="form-label">邮件通知</text>
+          <text class="toggle-desc">接收重要更新的邮件通知</text>
+        </view>
+        <switch 
+          class="form-switch"
+          checked="{{preferences.emailNotification}}"
+          data-key="emailNotification"
+          bindchange="onPreferenceToggle"
+          color="#FF4059"
+        />
+      </view>
+      
+      <!-- SMS Notification -->
+      <view class="form-item toggle-item">
+        <view class="toggle-info">
+          <text class="form-label">短信通知</text>
+          <text class="toggle-desc">接收短信形式的通知</text>
+        </view>
+        <switch 
+          class="form-switch"
+          checked="{{preferences.smsNotification}}"
+          data-key="smsNotification"
+          bindchange="onPreferenceToggle"
+          color="#FF4059"
+        />
+      </view>
+      
+      <!-- Public Profile -->
+      <view class="form-item toggle-item">
+        <view class="toggle-info">
+          <text class="form-label">公开资料</text>
+          <text class="toggle-desc">允许其他用户查看我的资料</text>
+        </view>
+        <switch 
+          class="form-switch"
+          checked="{{preferences.publicProfile}}"
+          data-key="publicProfile"
+          bindchange="onPreferenceToggle"
+          color="#FF4059"
+        />
+      </view>
+      
+      <!-- Show Activity -->
+      <view class="form-item toggle-item">
+        <view class="toggle-info">
+          <text class="form-label">显示动态</text>
+          <text class="toggle-desc">在个人主页展示学习动态</text>
+        </view>
+        <switch 
+          class="form-switch"
+          checked="{{preferences.showActivity}}"
+          data-key="showActivity"
+          bindchange="onPreferenceToggle"
+          color="#FF4059"
+        />
+      </view>
+    </view>
+
+    <!-- Account Actions Section -->
+    <view class="section">
+      <view class="section-title">账户操作</view>
+      
+      <!-- Clear Cache -->
+      <view class="form-item action-item" bindtap="onClearCache">
+        <text class="form-label">清除缓存</text>
+        <view class="form-value">
+          <text class="arrow-icon">›</text>
+        </view>
+      </view>
+      
+      <!-- About Us -->
+      <view class="form-item action-item" bindtap="onAboutUs">
+        <text class="form-label">关于我们</text>
+        <view class="form-value">
+          <text class="arrow-icon">›</text>
+        </view>
+      </view>
+      
+      <!-- Logout -->
+      <view class="form-item action-item logout-item" bindtap="onLogout">
+        <text class="form-label logout-text">退出登录</text>
+      </view>
+    </view>
+
+    <!-- Save Button -->
+    <view class="save-section">
+      <view 
+        class="save-btn {{hasChanges ? 'active' : 'disabled'}} {{saving ? 'saving' : ''}}"
+        bindtap="saveProfile"
+      >
+        <text class="save-text">{{saving ? '保存中...' : '保存更改'}}</text>
+      </view>
+      <view class="safe-area-bottom"></view>
+    </view>
+  </block>
+</view>

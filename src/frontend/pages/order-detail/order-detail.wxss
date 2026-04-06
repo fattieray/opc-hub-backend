@@ -1,0 +1,251 @@
+/* Order Detail Page */
+.order-detail-page {
+  min-height: 100vh;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Skeleton */
+.skeleton-container {
+  padding: var(--space-4);
+}
+
+/* Detail Container */
+.detail-container {
+  flex: 1;
+  padding: var(--space-4);
+  height: calc(100vh - 120rpx);
+}
+
+/* Info Card */
+.info-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.card-action {
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+}
+
+/* Order Header */
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-3);
+}
+
+.order-title {
+  flex: 1;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  line-height: var(--line-height-tight);
+  padding-right: var(--space-3);
+}
+
+/* Category */
+.order-category {
+  margin-bottom: var(--space-4);
+}
+
+/* Info Row */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) 0;
+  border-bottom: 1rpx solid var(--color-gray-100);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+}
+
+.info-value {
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+}
+
+.info-value.budget {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+}
+
+/* Description */
+.description-text {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Skills */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Poster Info */
+.poster-info {
+  display: flex;
+  align-items: center;
+}
+
+.poster-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: var(--radius-full);
+  margin-right: var(--space-3);
+  background: var(--color-gray-200);
+}
+
+.poster-details {
+  flex: 1;
+}
+
+.poster-name {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+  display: flex;
+  align-items: center;
+}
+
+.verified-badge {
+  width: 32rpx;
+  height: 32rpx;
+  background: var(--color-primary);
+  color: var(--text-inverse);
+  font-size: var(--font-size-xs);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: var(--space-2);
+}
+
+.publisher-stats {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+/* Application Preview */
+.application-preview {
+  margin-top: var(--space-2);
+}
+
+.application-item {
+  display: flex;
+  align-items: center;
+  padding: var(--space-3);
+  background: var(--color-gray-50);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-2);
+}
+
+.applicant-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: var(--radius-full);
+  margin-right: var(--space-3);
+  background: var(--color-gray-200);
+}
+
+.applicant-info {
+  flex: 1;
+}
+
+.applicant-name {
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.applicant-quote {
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Bottom Padding */
+.bottom-padding {
+  height: 120rpx;
+}
+
+/* Action Bar */
+.action-bar {
+  display: flex;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-card);
+  border-top: 1rpx solid var(--color-gray-200);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.action-btn {
+  height: 88rpx;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.action-btn.secondary {
+  width: 88rpx;
+  background: var(--color-gray-100);
+  margin-right: var(--space-3);
+}
+
+.action-btn.secondary .action-icon {
+  font-size: 40rpx;
+  color: var(--text-secondary);
+}
+
+.action-btn.primary {
+  flex: 1;
+  background: var(--gradient-primary);
+  color: var(--text-inverse);
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+}
+
+/* Safe Area */
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}

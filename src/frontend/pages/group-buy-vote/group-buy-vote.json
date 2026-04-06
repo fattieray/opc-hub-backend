@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "讲师投票",
+  "usingComponents": {
+    "progress-bar": "/components/progress-bar/progress-bar",
+    "tag": "/components/tag/tag"
+  }
+}

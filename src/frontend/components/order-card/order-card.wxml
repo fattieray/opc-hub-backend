@@ -1,0 +1,47 @@
+<view class="order-card" bindtap="onTap">
+  <!-- Status Badge -->
+  <view class="order-status-badge">
+    <tag type="status" text="{{statusText}}" color="{{statusColor}}" showDot="{{status === 'open'}}"/>
+  </view>
+  
+  <!-- Title -->
+  <view class="order-title">{{title}}</view>
+  
+  <!-- Category Tag -->
+  <view class="order-category">
+    <tag type="category" text="{{category}}" color="coral"/>
+  </view>
+  
+  <!-- Budget -->
+  <view class="order-budget">
+    <view class="budget-icon">¥</view>
+    <view class="budget-text">{{formattedBudget}}</view>
+  </view>
+  
+  <!-- Timeline -->
+  <view class="order-timeline" wx:if="{{timeline}}">
+    <view class="timeline-icon">⏱</view>
+    <view class="timeline-text">{{timeline}}</view>
+  </view>
+  
+  <!-- Skills -->
+  <view class="order-skills" wx:if="{{skills.length > 0}}">
+    <block wx:for="{{skills}}" wx:key="index" wx:for-item="skill">
+      <tag type="skill" text="{{skill}}" color="blue"/>
+    </block>
+  </view>
+  
+  <!-- Footer: Publisher & Applications -->
+  <view class="order-footer">
+    <view class="order-publisher" wx:if="{{publisher}}">
+      <image class="publisher-avatar" src="{{publisher.avatar || '/assets/icons/default-avatar.png'}}" mode="aspectFill"/>
+      <text class="publisher-name">{{publisher.name}}</text>
+    </view>
+    <view class="order-applications" wx:if="{{applicationCount > 0}}">
+      <text class="applications-count">{{applicationCount}}人已申请</text>
+    </view>
+    <view class="order-time" wx:if="{{formattedTime && !publisher}}">
+      <text class="time-text">{{formattedTime}}</text>
+    </view>
+  </view>
+</view>

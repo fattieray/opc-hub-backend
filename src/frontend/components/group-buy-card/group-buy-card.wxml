@@ -1,0 +1,55 @@
+<view class="group-buy-card" bindtap="onTap">
+  <!-- Header: Title + Category Tag -->
+  <view class="card-header">
+    <text class="card-title">{{title}}</text>
+    <tag type="category" text="{{category}}" color="coral"/>
+  </view>
+  
+  <!-- Leader Row -->
+  <view class="leader-row">
+    <image 
+      class="leader-avatar" 
+      src="{{leaderAvatar || '/assets/icons/default-avatar.png'}}" 
+      mode="aspectFill"
+    />
+    <text class="leader-name">{{leaderName}}</text>
+    <view class="leader-badge">
+      <text class="badge-text">团长</text>
+    </view>
+  </view>
+  
+  <!-- Progress Bar -->
+  <view class="progress-section">
+    <progress-bar 
+      percent="{{progressPercent}}"
+      height="8"
+      color="#FF4059"
+      showLabel="{{false}}"
+    />
+    <view class="progress-info">
+      <text class="progress-text">{{currentMembers}}/{{targetMembers}}人</text>
+      <text class="progress-hint" wx:if="{{remainingMembers > 0}}">(差{{remainingMembers}}人成团)</text>
+    </view>
+  </view>
+  
+  <!-- Price Row -->
+  <view class="price-row">
+    <view class="current-price">
+      <text class="price-symbol">¥</text>
+      <text class="price-value">{{currentPrice}}</text>
+      <text class="price-unit">/人</text>
+    </view>
+    <text class="original-price" wx:if="{{originalPrice}}">¥{{originalPrice}}</text>
+  </view>
+  
+  <!-- Footer: Deadline + Button -->
+  <view class="card-footer">
+    <view class="deadline-section">
+      <text class="deadline-icon">⏰</text>
+      <text class="deadline-text">{{deadlineText}}</text>
+    </view>
+    <view class="join-btn {{status !== 'recruiting' ? 'disabled' : ''}}">
+      <text class="join-btn-text">{{statusText}}</text>
+    </view>
+  </view>
+</view>

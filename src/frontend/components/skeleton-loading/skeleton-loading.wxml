@@ -1,0 +1,78 @@
+<!-- Skeleton Loading Component -->
+<view class="skeleton skeleton-{{type}}">
+  <!-- Card Type -->
+  <block wx:if="{{type === 'card'}}">
+    <view class="skeleton-card">
+      <view class="skeleton-image"></view>
+      <view class="skeleton-content">
+        <view class="skeleton-title"></view>
+        <view class="skeleton-text skeleton-text-short"></view>
+        <view class="skeleton-footer">
+          <view class="skeleton-avatar"></view>
+          <view class="skeleton-text-xs"></view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- List Type -->
+  <block wx:elif="{{type === 'list'}}">
+    <view class="skeleton-list">
+      <view class="skeleton-list-item" wx:for="{{count}}" wx:key="index">
+        <view class="skeleton-avatar"></view>
+        <view class="skeleton-list-content">
+          <view class="skeleton-title"></view>
+          <view class="skeleton-text"></view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- Detail Type -->
+  <block wx:elif="{{type === 'detail'}}">
+    <view class="skeleton-detail">
+      <view class="skeleton-header">
+        <view class="skeleton-avatar skeleton-avatar-lg"></view>
+        <view class="skeleton-header-content">
+          <view class="skeleton-title skeleton-title-lg"></view>
+          <view class="skeleton-text skeleton-text-md"></view>
+        </view>
+      </view>
+      <view class="skeleton-body">
+        <view class="skeleton-text"></view>
+        <view class="skeleton-text"></view>
+        <view class="skeleton-text skeleton-text-short"></view>
+      </view>
+      <view class="skeleton-actions">
+        <view class="skeleton-btn"></view>
+        <view class="skeleton-btn"></view>
+      </view>
+    </view>
+  </block>
+
+  <!-- Order Card Type -->
+  <block wx:elif="{{type === 'order'}}">
+    <view class="skeleton-order">
+      <view class="skeleton-order-header">
+        <view class="skeleton-title"></view>
+        <view class="skeleton-badge"></view>
+      </view>
+      <view class="skeleton-text skeleton-text-md"></view>
+      <view class="skeleton-tags">
+        <view class="skeleton-tag"></view>
+        <view class="skeleton-tag"></view>
+      </view>
+      <view class="skeleton-order-footer">
+        <view class="skeleton-text skeleton-text-sm"></view>
+        <view class="skeleton-text skeleton-text-xs"></view>
+      </view>
+    </view>
+  </block>
+
+  <!-- Default/Row Type -->
+  <block wx:else>
+    <view class="skeleton-row" wx:for="{{count}}" wx:key="index">
+      <view class="skeleton-text {{item < count ? '' : 'skeleton-text-short'}}"></view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,140 @@
+<!-- Order Hall Page - D1 -->
+<view class="order-hall-page">
+  <!-- Header with Tab Filters -->
+  <view class="page-header">
+    <view class="tab-filters">
+      <scroll-view class="tab-scroll" scroll-x enable-flex>
+        <view 
+          wx:for="{{categories}}" 
+          wx:key="value"
+          class="tab-item {{activeCategory === item.value ? 'active' : ''}}"
+          bindtap="onCategoryChange"
+          data-value="{{item.value}}"
+        >
+          {{item.label}}
+        </view>
+      </scroll-view>
+    </view>
+    
+    <!-- Sort Options -->
+    <view class="sort-bar">
+      <view class="sort-options">
+        <view 
+          wx:for="{{sortOptions}}" 
+          wx:key="value"
+          class="sort-item {{activeSort === item.value ? 'active' : ''}}"
+          bindtap="onSortChange"
+          data-value="{{item.value}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Content -->
+  <scroll-view 
+    class="order-list-container"
+    scroll-y
+    refresher-enabled
+    refresher-triggered="{{isRefreshing}}"
+    bindrefresherrefresh="onRefresh"
+    bindscrolltolower="onLoadMore"
+  >
+    <!-- Loading State -->
+    <block wx:if="{{isLoading && !orders.length}}">
+      <view class="skeleton-container">
+        <skeleton-loading type="order" count="{{4}}"/>
+      </view>
+    </block>
+
+    <!-- Order List -->
+    <block wx:elif="{{orders.length > 0 && activeCategory !== 'group_buy'}}">
+      <view class="order-list">
+        <block wx:for="{{orders}}" wx:key="id">
+          <order-card 
+            order-id="{{item.id}}"
+            title="{{item.title}}"
+            category="{{item.category}}"
+            budget="{{item.budget}}"
+            timeline="{{item.timeline}}"
+            status="{{item.status}}"
+            skills="{{item.skills}}"
+            publisher="{{item.publisher}}"
+            published-at="{{item.publishedAt}}"
+            application-count="{{item.applicationCount}}"
+            bind:tap="onOrderTap"
+          />
+        </block>
+      </view>
+      
+      <!-- Load More -->
+      <view class="load-more" wx:if="{{hasMore}}">
+        <view class="loading-spinner" wx:if="{{isLoadingMore}}"></view>
+        <text class="load-more-text">{{isLoadingMore ? '加载中...' : '上拉加载更多'}}</text>
+      </view>
+      
+      <!-- No More -->
+      <view class="no-more" wx:else>
+        <text class="no-more-text">没有更多了</text>
+      </view>
+    </block>
+    
+    <!-- Group Buy List -->
+    <block wx:elif="{{activeCategory === 'group_buy' && groupBuys.length > 0}}">
+      <view class="order-list">
+        <block wx:for="{{groupBuys}}" wx:key="id">
+          <group-buy-card 
+            groupBuyId="{{item.id}}"
+            title="{{item.title}}"
+            category="{{item.category}}"
+            leaderName="{{item.leaderName}}"
+            leaderAvatar="{{item.leaderAvatar}}"
+            currentMembers="{{item.currentMembers}}"
+            targetMembers="{{item.targetMembers}}"
+            currentPrice="{{item.currentPrice}}"
+            originalPrice="{{item.originalPrice}}"
+            deadline="{{item.deadline}}"
+            status="{{item.status}}"
+            bind:tap="onGroupBuyTap"
+          />
+        </block>
+      </view>
+      
+      <!-- Load More -->
+      <view class="load-more" wx:if="{{hasMore}}">
+        <view class="loading-spinner" wx:if="{{isLoadingMore}}"></view>
+        <text class="load-more-text">{{isLoadingMore ? '加载中...' : '上拉加载更多'}}</text>
+      </view>
+      
+      <!-- No More -->
+      <view class="no-more" wx:else>
+        <text class="no-more-text">没有更多了</text>
+      </view>
+    </block>
+
+    <!-- Empty State -->
+    <block wx:else>
+      <empty-state 
+        image="order"
+        title="暂无需求"
+        description="还没有相关需求发布，快来发布第一个需求吧！"
+        button-text="发布需求"
+        bind:buttonTap="onPublishTap"
+      />
+    </block>
+    
+    <!-- Bottom Padding for FAB -->
+    <view class="bottom-padding"></view>
+  </scroll-view>
+
+  <!-- Floating Action Button (Enterprise Only) -->
+  <view 
+    wx:if="{{isEnterprise}}" 
+    class="fab"
+    bindtap="onPublishTap"
+  >
+    <text class="fab-icon">+</text>
+    <text class="fab-text">发布需求</text>
+  </view>
+</view>

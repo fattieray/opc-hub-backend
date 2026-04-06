@@ -1,0 +1,90 @@
+<view class="ai-chat-page">
+  <!-- Step Indicator (for Career and Demand agents) -->
+  <view wx:if="{{agentConfig.showStepIndicator}}" class="step-indicator-wrapper">
+    <step-indicator 
+      steps="{{agentConfig.steps}}" 
+      current-step="{{currentStep}}"
+      bind:change="onStepChange"
+    />
+  </view>
+  
+  <!-- Chat Messages Area -->
+  <scroll-view 
+    class="chat-messages {{agentConfig.showStepIndicator ? 'with-step-indicator' : ''}}"
+    scroll-y="true"
+    scroll-into-view="{{scrollToMessage}}"
+    scroll-with-animation="true"
+    enhanced="true"
+    show-scrollbar="false"
+  >
+    <!-- Loading History Indicator -->
+    <view wx:if="{{loadingHistory}}" class="history-loading">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载历史消息...</text>
+    </view>
+    
+    <!-- Messages List -->
+    <view class="messages-list">
+      <view 
+        wx:for="{{messages}}" 
+        wx:key="id"
+        id="{{item.id}}"
+        class="message-wrapper"
+      >
+        <chat-bubble
+          type="{{item.type}}"
+          content="{{item.content}}"
+          timestamp="{{item.timestamp}}"
+          show-timestamp="{{true}}"
+          agent-name="{{item.agentName}}"
+          agent-avatar="{{item.agentAvatar}}"
+        />
+      </view>
+      
+      <!-- Loading Indicator -->
+      <view wx:if="{{loading}}" class="message-wrapper">
+        <chat-bubble
+          type="agent"
+          content=""
+          loading="{{true}}"
+          agent-name="{{agentConfig.agentName}}"
+          agent-avatar="{{agentConfig.agentAvatar}}"
+        />
+      </view>
+    </view>
+    
+    <!-- Bottom Spacer -->
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+  
+  <!-- Quick Replies -->
+  <view wx:if="{{quickReplies.length > 0}}" class="quick-replies-wrapper">
+    <quick-reply
+      options="{{quickReplies}}"
+      bind:select="onQuickReplySelect"
+    />
+  </view>
+  
+  <!-- Input Area -->
+  <view class="input-area">
+    <view class="input-wrapper">
+      <input
+        class="chat-input"
+        type="text"
+        placeholder="请输入消息..."
+        value="{{inputValue}}"
+        confirm-type="send"
+        bindinput="onInputChange"
+        bindconfirm="onInputConfirm"
+        disabled="{{loading}}"
+      />
+      <view 
+        class="send-btn {{inputValue.trim() ? 'active' : ''}} {{loading ? 'disabled' : ''}}"
+        bindtap="onSendTap"
+      >
+        <text class="send-icon">↑</text>
+      </view>
+    </view>
+    <view class="safe-area-bottom"></view>
+  </view>
+</view>

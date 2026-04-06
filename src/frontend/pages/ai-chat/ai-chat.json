@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "AI助手",
+  "usingComponents": {
+    "chat-bubble": "/components/chat-bubble/chat-bubble",
+    "quick-reply": "/components/quick-reply/quick-reply",
+    "step-indicator": "/components/step-indicator/step-indicator"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

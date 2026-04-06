@@ -1,0 +1,227 @@
+<view class="course-detail-page">
+  <!-- Custom Navigation Bar -->
+  <navigation-bar 
+    title="{{course.title || '课程详情'}}" 
+    showBack="{{true}}"
+    bgColor="rgba(255, 255, 255, 0.95)"
+  />
+
+  <!-- Loading State -->
+  <view class="loading-state" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- Course Content -->
+  <block wx:if="{{!isLoading && course}}">
+    <!-- Cover Image (40% height) -->
+    <view class="course-cover-section">
+      <image 
+        class="course-cover" 
+        src="{{course.coverImage || '/assets/icons/course-default.png'}}" 
+        mode="aspectFill"
+      />
+      <view class="cover-overlay"></view>
+      <view class="cover-content">
+        <view class="play-button" wx:if="{{course.previewVideo}}" bindtap="onPreviewTap">
+          <view class="play-icon">▶</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Course Info -->
+    <view class="course-info-section">
+      <view class="info-header">
+        <text class="course-title">{{course.title}}</text>
+        <view class="course-meta">
+          <view class="meta-item">
+            <text class="meta-icon">👤</text>
+            <text class="meta-text">{{course.provider}}</text>
+          </view>
+          <view class="meta-item" wx:if="{{course.rating > 0}}">
+            <text class="meta-icon">⭐</text>
+            <text class="meta-text">{{course.rating}}分</text>
+          </view>
+          <view class="meta-item">
+            <text class="meta-icon">👥</text>
+            <text class="meta-text">{{course.enrollmentCount}}人已学</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Price Section -->
+      <view class="price-section">
+        <view class="price-current {{course.isFree ? 'free' : ''}}">
+          {{course.isFree ? '免费' : course.formattedPrice}}
+        </view>
+        <view class="price-original" wx:if="{{course.originalPrice && course.originalPrice > course.price}}">
+          {{course.formattedOriginalPrice}}
+        </view>
+      </view>
+
+      <!-- Tags -->
+      <view class="course-tags" wx:if="{{course.tags && course.tags.length > 0}}">
+        <tag 
+          wx:for="{{course.tags}}" 
+          wx:key="index"
+          text="{{item}}" 
+          type="category" 
+          color="coral"
+        />
+      </view>
+    </view>
+
+    <!-- Tab Sections -->
+    <view class="tab-sections">
+      <view class="tab-header">
+        <view 
+          class="tab-item {{activeTab === 'intro' ? 'active' : ''}}" 
+          bindtap="onTabChange"
+          data-tab="intro"
+        >
+          <text class="tab-text">简介</text>
+        </view>
+        <view 
+          class="tab-item {{activeTab === 'catalog' ? 'active' : ''}}" 
+          bindtap="onTabChange"
+          data-tab="catalog"
+        >
+          <text class="tab-text">目录</text>
+          <text class="tab-count" wx:if="{{lessons.length > 0}}">{{lessons.length}}节</text>
+        </view>
+        <view 
+          class="tab-item {{activeTab === 'reviews' ? 'active' : ''}}" 
+          bindtap="onTabChange"
+          data-tab="reviews"
+        >
+          <text class="tab-text">评价</text>
+          <text class="tab-count" wx:if="{{reviews.length > 0}}">{{reviews.length}}</text>
+        </view>
+      </view>
+
+      <view class="tab-content">
+        <!-- Intro Tab -->
+        <view class="intro-content" wx:if="{{activeTab === 'intro'}}">
+          <text class="intro-text">{{course.description || '暂无课程简介'}}</text>
+          
+          <!-- What You'll Learn -->
+          <view class="learn-section" wx:if="{{course.learningOutcomes && course.learningOutcomes.length > 0}}">
+            <text class="section-title">你将学到</text>
+            <view class="learn-list">
+              <view class="learn-item" wx:for="{{course.learningOutcomes}}" wx:key="index">
+                <text class="learn-icon">✓</text>
+                <text class="learn-text">{{item}}</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- Instructor Info -->
+          <view class="instructor-section" wx:if="{{course.instructor}}">
+            <text class="section-title">讲师介绍</text>
+            <view class="instructor-card">
+              <image class="instructor-avatar" src="{{course.instructor.avatar || '/assets/icons/default-avatar.png'}}" mode="aspectFill"/>
+              <view class="instructor-info">
+                <text class="instructor-name">{{course.instructor.name}}</text>
+                <text class="instructor-title">{{course.instructor.title}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Catalog Tab -->
+        <view class="catalog-content" wx:if="{{activeTab === 'catalog'}}">
+          <view class="lessons-list">
+            <view 
+              class="lesson-item {{item.isLocked ? 'locked' : ''}} {{item.isCompleted ? 'completed' : ''}}" 
+              wx:for="{{lessons}}" 
+              wx:key="id"
+              bindtap="onLessonTap"
+              data-lesson-id="{{item.id}}"
+              data-index="{{index}}"
+            >
+              <view class="lesson-status">
+                <view class="status-icon" wx:if="{{item.isCompleted}}">✓</view>
+                <view class="status-icon" wx:elif="{{item.isLocked}}">🔒</view>
+                <view class="status-icon play" wx:else>▶</view>
+              </view>
+              <view class="lesson-info">
+                <text class="lesson-title">{{item.title}}</text>
+                <view class="lesson-meta">
+                  <text class="lesson-duration" wx:if="{{item.duration}}">{{item.formattedDuration}}</text>
+                  <text class="lesson-type">{{item.type === 'video' ? '视频' : '文档'}}</text>
+                </view>
+              </view>
+              <view class="lesson-progress" wx:if="{{!item.isLocked && item.progress > 0}}">
+                <progress-bar 
+                  percent="{{item.progress}}" 
+                  height="4"
+                  showLabel="{{false}}"
+                />
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Reviews Tab -->
+        <view class="reviews-content" wx:if="{{activeTab === 'reviews'}}">
+          <!-- Rating Summary -->
+          <view class="rating-summary" wx:if="{{course.rating > 0}}">
+            <view class="rating-big">{{course.rating}}</view>
+            <view class="rating-stars">
+              <block wx:for="{{displayRating}}" wx:key="index">
+                <view class="star {{item}}"></view>
+              </block>
+            </view>
+            <text class="rating-count">{{course.ratingCount}}条评价</text>
+          </view>
+
+          <!-- Reviews List -->
+          <view class="reviews-list" wx:if="{{reviews.length > 0}}">
+            <view class="review-item" wx:for="{{reviews}}" wx:key="id">
+              <view class="review-header">
+                <image class="reviewer-avatar" src="{{item.user.avatar || '/assets/icons/default-avatar.png'}}" mode="aspectFill"/>
+                <view class="reviewer-info">
+                  <text class="reviewer-name">{{item.user.name}}</text>
+                  <text class="review-date">{{item.date}}</text>
+                </view>
+                <view class="review-rating">
+                  <text class="rating-score">{{item.rating}}分</text>
+                </view>
+              </view>
+              <text class="review-content">{{item.content}}</text>
+            </view>
+          </view>
+
+          <!-- Empty Reviews -->
+          <view class="empty-reviews" wx:if="{{reviews.length === 0}}">
+            <text class="empty-text">暂无评价</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Bottom Spacer for Fixed Bar -->
+    <view class="bottom-spacer"></view>
+  </block>
+
+  <!-- Bottom Fixed Bar -->
+  <view class="bottom-bar" wx:if="{{!isLoading && course}}">
+    <view class="bar-price" wx:if="{{!course.isEnrolled}}">
+      <text class="price-label">{{course.isFree ? '免费' : '价格'}}</text>
+      <text class="price-value {{course.isFree ? 'free' : ''}}">{{course.isFree ? '¥0' : course.formattedPrice}}</text>
+    </view>
+    <view class="bar-progress" wx:if="{{course.isEnrolled}}">
+      <text class="progress-label">学习进度</text>
+      <text class="progress-value">{{course.progress || 0}}%</text>
+    </view>
+    <view class="bar-action">
+      <custom-button 
+        text="{{course.isEnrolled ? '继续学习' : (course.isFree ? '立即报名' : '立即购买')}}" 
+        type="primary" 
+        size="large"
+        block
+        bindtap="onEnrollTap"
+      />
+    </view>
+  </view>
+</view>

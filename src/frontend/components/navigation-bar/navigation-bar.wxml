@@ -1,0 +1,31 @@
+<view class="navigation-bar" style="background-color: {{bgColor}}; padding-top: {{statusBarHeight}}px;">
+  <view class="nav-content">
+    <!-- Back Button -->
+    <view class="nav-back" wx:if="{{showBack}}" bindtap="onBackTap">
+      <view class="back-icon">
+        <view class="back-arrow"></view>
+      </view>
+    </view>
+    <view class="nav-back-placeholder" wx:else></view>
+    
+    <!-- Title -->
+    <view class="nav-title {{title.length > 10 ? 'nav-title-long' : ''}}">
+      {{title}}
+    </view>
+    
+    <!-- Right Actions -->
+    <view class="nav-right">
+      <block wx:if="{{rightIcon}}">
+        <view class="nav-action" bindtap="onRightTap">
+          <image class="nav-action-icon" src="{{rightIcon}}" mode="aspectFit"/>
+        </view>
+      </block>
+      <block wx:elif="{{rightText}}">
+        <view class="nav-action-text" bindtap="onRightTap">
+          {{rightText}}
+        </view>
+      </block>
+      <slot name="right" wx:else></slot>
+    </view>
+  </view>
+</view>

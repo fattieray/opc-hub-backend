@@ -1,0 +1,102 @@
+/* Progress Bar Component */
+.progress-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.progress-wrapper.with-label {
+  gap: var(--space-2);
+}
+
+/* Progress Bar Container */
+.progress-bar {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Progress Fill */
+.progress-fill {
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.progress-fill.animated {
+  transition: width 0.5s ease-out;
+}
+
+/* Labels */
+.label-inside {
+  font-size: var(--font-size-xs);
+  color: var(--text-inverse);
+  font-weight: var(--font-weight-medium);
+  padding-right: var(--space-2);
+  white-space: nowrap;
+}
+
+.label-right {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+  min-width: 60rpx;
+  text-align: right;
+}
+
+/* Size Variants */
+.progress-wrapper.size-small .progress-bar {
+  height: 4rpx !important;
+}
+
+.progress-wrapper.size-medium .progress-bar {
+  height: 8rpx !important;
+}
+
+.progress-wrapper.size-large .progress-bar {
+  height: 16rpx !important;
+}
+
+/* Color Variants */
+.progress-wrapper.type-success .progress-fill {
+  background: var(--color-success) !important;
+}
+
+.progress-wrapper.type-warning .progress-fill {
+  background: var(--color-warning) !important;
+}
+
+.progress-wrapper.type-error .progress-fill {
+  background: var(--color-error) !important;
+}
+
+.progress-wrapper.type-primary .progress-fill {
+  background: var(--color-primary) !important;
+}
+
+/* Striped Animation */
+.progress-fill.striped {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 20rpx 20rpx;
+  animation: progress-stripes 1s linear infinite;
+}
+
+@keyframes progress-stripes {
+  from {
+    background-position: 20rpx 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}

@@ -1,0 +1,31 @@
+<view class="step-indicator step-{{orientation}}">
+  <view 
+    wx:for="{{steps}}"
+    wx:key="index"
+    class="step-item {{index < currentStep ? 'step-completed' : ''}} {{index === currentStep ? 'step-current' : ''}} {{index > currentStep ? 'step-pending' : ''}}"
+  >
+    <!-- Connector Line (before step, except first) -->
+    <view wx:if="{{index > 0}}" class="step-connector step-connector-left"></view>
+    
+    <!-- Step Circle -->
+    <view class="step-circle">
+      <!-- Completed: Checkmark -->
+      <view wx:if="{{index < currentStep}}" class="step-checkmark">
+        <view class="checkmark-line checkmark-line-1"></view>
+        <view class="checkmark-line checkmark-line-2"></view>
+      </view>
+      
+      <!-- Current: Number -->
+      <text wx:elif="{{index === currentStep}}" class="step-number">{{index + 1}}</text>
+      
+      <!-- Pending: Number -->
+      <text wx:else class="step-number">{{index + 1}}</text>
+    </view>
+    
+    <!-- Connector Line (after step, except last) -->
+    <view wx:if="{{index < steps.length - 1}}" class="step-connector step-connector-right"></view>
+    
+    <!-- Step Label -->
+    <view class="step-label">{{item}}</view>
+  </view>
+</view>

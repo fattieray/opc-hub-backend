@@ -1,0 +1,24 @@
+<!-- Bottom Sheet Component - Slide-up Panel -->
+<view class="bottom-sheet-overlay {{visible ? 'visible' : ''}}" bindtap="onOverlayTap" catchtouchmove="preventMove">
+  <view 
+    class="bottom-sheet-container {{visible ? 'visible' : ''}}" 
+    style="height: {{height}};"
+    catchtap="preventBubble"
+  >
+    <!-- Handle Bar -->
+    <view class="bottom-sheet-handle" bindtap="onClose"></view>
+    
+    <!-- Header -->
+    <view class="bottom-sheet-header" wx:if="{{title}}">
+      <view class="bottom-sheet-title">{{title}}</view>
+      <view class="bottom-sheet-close" bindtap="onClose">
+        <view class="close-icon"></view>
+      </view>
+    </view>
+    
+    <!-- Content Slot -->
+    <scroll-view class="bottom-sheet-content" scroll-y="{{scrollable}}">
+      <slot></slot>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,151 @@
+<!-- Order Detail Page - D2 -->
+<view class="order-detail-page">
+  <!-- Loading State -->
+  <block wx:if="{{isLoading}}">
+    <view class="skeleton-container">
+      <skeleton-loading type="detail"/>
+    </view>
+  </block>
+
+  <!-- Content -->
+  <block wx:elif="{{order}}">
+    <scroll-view class="detail-container" scroll-y>
+      <!-- Order Info Card -->
+      <view class="info-card">
+        <!-- Header -->
+        <view class="order-header">
+          <view class="order-title">{{order.title}}</view>
+          <view class="order-status">
+            <tag type="status" text="{{statusText}}" color="{{statusColor}}" showDot="{{order.status === 'open'}}"/>
+          </view>
+        </view>
+        
+        <!-- Category -->
+        <view class="order-category">
+          <tag type="category" text="{{order.category}}" color="coral"/>
+        </view>
+        
+        <!-- Budget -->
+        <view class="info-row">
+          <view class="info-label">预算范围</view>
+          <view class="info-value budget">{{formattedBudget}}</view>
+        </view>
+        
+        <!-- Timeline -->
+        <view class="info-row">
+          <view class="info-label">项目周期</view>
+          <view class="info-value">{{order.timeline}}</view>
+        </view>
+        
+        <!-- Deadline -->
+        <view class="info-row" wx:if="{{order.deadline}}">
+          <view class="info-label">截止日期</view>
+          <view class="info-value">{{formattedDeadline}}</view>
+        </view>
+      </view>
+
+      <!-- Description Card -->
+      <view class="info-card">
+        <view class="card-title">需求描述</view>
+        <view class="description-text">{{order.description}}</view>
+      </view>
+
+      <!-- Skills Card -->
+      <view class="info-card" wx:if="{{order.skills && order.skills.length > 0}}">
+        <view class="card-title">技能要求</view>
+        <view class="skills-list">
+          <tag 
+            wx:for="{{order.skills}}" 
+            wx:key="*this"
+            type="skill" 
+            text="{{item}}" 
+            color="blue"
+          />
+        </view>
+      </view>
+
+      <!-- Poster Info -->
+      <view class="info-card">
+        <view class="card-title">发布方</view>
+        <view class="poster-info">
+          <image class="poster-avatar" src="{{order.publisher.avatar || '/assets/icons/default-avatar.png'}}" mode="aspectFill"/>
+          <view class="poster-details">
+            <view class="poster-name">
+              {{order.publisher.name}}
+              <view class="verified-badge" wx:if="{{order.publisher.verified}}">✓</view>
+            </view>
+            <view class="publisher-stats">
+              <text>已发布 {{order.publisher.orderCount || 0}} 个需求</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- Application Info (for order owner) -->
+      <view class="info-card" wx:if="{{isOwner && order.applicationCount > 0}}">
+        <view class="card-header">
+          <view class="card-title">申请列表</view>
+          <view class="card-action" bindtap="viewApplications">查看全部 ({{order.applicationCount}})</view>
+        </view>
+        <view class="application-preview">
+          <block wx:for="{{applications}}" wx:key="id">
+            <view class="application-item">
+              <image class="applicant-avatar" src="{{item.user.avatar || '/assets/icons/default-avatar.png'}}"/>
+              <view class="applicant-info">
+                <view class="applicant-name">{{item.user.name}}</view>
+                <view class="applicant-quote">{{formattedQuote}}</view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <!-- Bottom Padding -->
+      <view class="bottom-padding"></view>
+    </scroll-view>
+
+    <!-- Bottom Action Bar -->
+    <view class="action-bar safe-area-bottom">
+      <!-- For OPC -->
+      <block wx:if="{{!isOwner}}">
+        <view class="action-btn secondary" bindtap="onCollectTap">
+          <text class="action-icon">{{isCollected ? '★' : '☆'}}</text>
+        </view>
+        <view class="action-btn primary" bindtap="onApplyTap">
+          立即申请
+        </view>
+      </block>
+      
+      <!-- For Owner -->
+      <block wx:else>
+        <view class="action-btn secondary" bindtap="onEditTap">
+          编辑
+        </view>
+        <view class="action-btn primary" bindtap="onManageTap">
+          管理申请 {{order.applicationCount > 0 ? '(' + order.applicationCount + ')' : ''}}
+        </view>
+      </block>
+    </view>
+  </block>
+
+  <!-- Error State -->
+  <block wx:else>
+    <empty-state 
+      image="error"
+      title="加载失败"
+      description="需求不存在或已被删除"
+      button-text="返回"
+      bind:buttonTap="onBackTap"
+    />
+  </block>
+</view>
+
+<!-- Apply Confirmation Modal -->
+<modal 
+  visible="{{showApplyModal}}"
+  title="确认申请"
+  content="确定要申请此需求吗？申请后发布方将能看到您的资料。"
+  confirmText="确认申请"
+  bind:confirm="confirmApply"
+  bind:cancel="cancelApply"
+/>

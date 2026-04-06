@@ -1,0 +1,22 @@
+<button 
+  class="custom-btn btn-{{type}} btn-{{size}} {{block ? 'btn-block' : ''}} {{disabled || loading ? 'btn-disabled' : ''}} {{className}}"
+  style="{{customStyle}}"
+  disabled="{{disabled || loading}}"
+  bindtap="onTap"
+>
+  <view class="btn-content">
+    <!-- Loading Spinner -->
+    <view wx:if="{{loading}}" class="btn-loading">
+      <view class="loading-spinner"></view>
+    </view>
+    
+    <!-- Left Icon -->
+    <image wx:if="{{leftIcon && !loading}}" class="btn-icon btn-icon-left" src="{{leftIcon}}" mode="aspectFit"/>
+    
+    <!-- Text -->
+    <text class="btn-text">{{text}}</text>
+    
+    <!-- Right Icon -->
+    <image wx:if="{{rightIcon && !loading}}" class="btn-icon btn-icon-right" src="{{rightIcon}}" mode="aspectFit"/>
+  </view>
+</button>

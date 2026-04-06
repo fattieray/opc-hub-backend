@@ -1,0 +1,145 @@
+/* Custom Button Component */
+.custom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  outline: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.custom-btn::after {
+  border: none;
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Button Types */
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--text-inverse);
+  border-radius: var(--radius-md);
+}
+
+.btn-primary:active {
+  background: var(--color-primary-dark);
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2rpx solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.btn-secondary:active {
+  background: var(--color-primary-bg);
+  transform: scale(0.98);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 2rpx solid var(--color-gray-300);
+  border-radius: var(--radius-md);
+}
+
+.btn-ghost:active {
+  background: var(--color-gray-100);
+  transform: scale(0.98);
+}
+
+.btn-danger {
+  background: var(--color-error);
+  color: var(--text-inverse);
+  border-radius: var(--radius-md);
+}
+
+.btn-danger:active {
+  background: #DC2626;
+  transform: scale(0.98);
+}
+
+/* Button Sizes - based on Visual Design Spec Section 7.4.2 */
+.btn-small {
+  height: 56rpx;
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.btn-medium {
+  height: 72rpx;
+  padding: 0 var(--space-6);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+}
+
+.btn-large {
+  height: 88rpx;
+  padding: 0 var(--space-8);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Block (Full Width) */
+.btn-block {
+  width: 100%;
+  display: flex;
+}
+
+/* Disabled State */
+.btn-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.btn-disabled.btn-primary {
+  background: var(--color-primary);
+}
+
+/* Loading State */
+.btn-loading {
+  margin-right: var(--space-2);
+}
+
+.loading-spinner {
+  width: 28rpx;
+  height: 28rpx;
+  border: 3rpx solid rgba(255, 255, 255, 0.3);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Icons */
+.btn-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.btn-icon-left {
+  margin-right: var(--space-2);
+}
+
+.btn-icon-right {
+  margin-left: var(--space-2);
+}
+
+.btn-text {
+  line-height: 1;
+}

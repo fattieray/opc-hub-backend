@@ -1,0 +1,112 @@
+<!-- Demand Submit Page - G1 -->
+<view class="demand-submit-page">
+  <!-- Step Indicator -->
+  <view class="step-header">
+    <step-indicator current="{{currentTurn}}" total="{{6}}"/>
+    <view class="step-hint">第 {{currentTurn}} / 6 步</view>
+  </view>
+
+  <!-- Chat Container -->
+  <scroll-view 
+    class="chat-container" 
+    scroll-y 
+    scroll-into-view="{{scrollToView}}"
+  >
+    <view class="chat-messages">
+      <block wx:for="{{messages}}" wx:key="id">
+        <chat-bubble 
+          type="{{item.type}}"
+          content="{{item.content}}"
+          agent-name="{{item.agentName}}"
+          show-timestamp="{{item.showTimestamp}}"
+          timestamp="{{item.timestamp}}"
+        />
+      </block>
+      
+      <!-- Typing indicator -->
+      <chat-bubble 
+        wx:if="{{isAgentTyping}}"
+        type="agent"
+        loading="{{true}}"
+        agent-name="需求助手"
+      />
+    </view>
+    
+    <view id="scroll-bottom"></view>
+  </scroll-view>
+
+  <!-- Quick Replies -->
+  <view class="quick-replies" wx:if="{{quickReplies.length > 0 && !isAgentTyping && !isCompleted}}">
+    <quick-reply 
+      options="{{quickReplies}}"
+      bind:select="onQuickReplySelect"
+    />
+  </view>
+
+  <!-- Input Area -->
+  <view class="input-area safe-area-bottom" wx:if="{{!isCompleted}}">
+    <input 
+      class="message-input"
+      placeholder="输入您的回复..."
+      value="{{inputValue}}"
+      bindinput="onInputChange"
+      bindconfirm="onSend"
+      confirm-type="send"
+    />
+    <view class="send-btn {{inputValue ? 'active' : ''}}" bindtap="onSend">
+      发送
+    </view>
+  </view>
+
+  <!-- Order Summary (on completion) -->
+  <view class="order-summary" wx:if="{{isCompleted && orderSummary}}">
+    <view class="summary-card">
+      <view class="summary-title">需求确认</view>
+      
+      <view class="summary-item">
+        <view class="summary-label">标题</view>
+        <view class="summary-value">{{orderSummary.title}}</view>
+      </view>
+      
+      <view class="summary-item">
+        <view class="summary-label">类别</view>
+        <view class="summary-value">{{orderSummary.category}}</view>
+      </view>
+      
+      <view class="summary-item">
+        <view class="summary-label">预算</view>
+        <view class="summary-value">{{orderSummary.budget}}</view>
+      </view>
+      
+      <view class="summary-item">
+        <view class="summary-label">周期</view>
+        <view class="summary-value">{{orderSummary.timeline}}</view>
+      </view>
+      
+      <view class="summary-item">
+        <view class="summary-label">技能要求</view>
+        <view class="summary-value">{{orderSummary.skills}}</view>
+      </view>
+      
+      <view class="summary-item full">
+        <view class="summary-label">描述</view>
+        <view class="summary-value desc">{{orderSummary.description}}</view>
+      </view>
+    </view>
+    
+    <view class="summary-actions">
+      <view class="action-btn secondary" bindtap="onEditSummary">修改</view>
+      <view class="action-btn primary" bindtap="onConfirmPublish">确认发布</view>
+    </view>
+  </view>
+</view>
+
+<!-- Confirm Publish Modal -->
+<modal 
+  visible="{{showConfirmModal}}"
+  title="确认发布"
+  content="确定发布此需求吗？发布后将在需求大厅展示。"
+  confirmText="确认发布"
+  bind:confirm="confirmPublish"
+  bind:cancel="cancelPublish"
+/>

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "选择身份",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "navigation-bar": "/components/navigation-bar/navigation-bar",
+    "custom-button": "/components/custom-button/custom-button"
+  }
+}

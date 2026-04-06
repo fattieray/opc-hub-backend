@@ -1,0 +1,29 @@
+<view class="waterfall-container" style="padding: {{padding}}rpx;">
+  <!-- Left Column -->
+  <view class="waterfall-column" style="margin-right: {{columnGap / 2}}rpx;">
+    <block wx:for="{{leftColumn}}" wx:key="_index">
+      <view 
+        class="waterfall-item" 
+        style="margin-bottom: {{rowGap}}rpx;"
+        bindtap="onItemTap"
+        data-item="{{item}}"
+      >
+        <slot name="item" item="{{item}}"></slot>
+      </view>
+    </block>
+  </view>
+  
+  <!-- Right Column -->
+  <view class="waterfall-column" style="margin-left: {{columnGap / 2}}rpx;">
+    <block wx:for="{{rightColumn}}" wx:key="_index">
+      <view 
+        class="waterfall-item" 
+        style="margin-bottom: {{rowGap}}rpx;"
+        bindtap="onItemTap"
+        data-item="{{item}}"
+      >
+        <slot name="item" item="{{item}}"></slot>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "课程学习",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "navigation-bar": "../../components/navigation-bar/navigation-bar",
+    "custom-button": "../../components/custom-button/custom-button",
+    "progress-bar": "../../components/progress-bar/progress-bar"
+  }
+}

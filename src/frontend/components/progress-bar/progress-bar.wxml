@@ -1,0 +1,19 @@
+<view class="progress-wrapper {{showLabel && labelPosition === 'right' ? 'with-label' : ''}}">
+  <!-- Progress Bar -->
+  <view class="progress-bar" style="{{barStyle}}">
+    <view 
+      class="progress-fill {{animated ? 'animated' : ''}}" 
+      style="{{fillStyle}} width: {{displayPercent}}%;"
+    >
+      <!-- Inside Label -->
+      <text wx:if="{{showLabel && labelPosition === 'inside' && displayPercent > 15}}" class="label-inside">
+        {{displayPercent}}%
+      </text>
+    </view>
+  </view>
+  
+  <!-- Right Label -->
+  <text wx:if="{{showLabel && labelPosition === 'right'}}" class="label-right">
+    {{displayPercent}}%
+  </text>
+</view>

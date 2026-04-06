@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "企业管理",
+  "usingComponents": {
+    "tag": "/components/tag/tag",
+    "order-card": "/components/order-card/order-card",
+    "skeleton-loading": "/components/skeleton-loading/skeleton-loading"
+  }
+}

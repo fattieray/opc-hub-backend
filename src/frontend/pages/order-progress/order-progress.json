@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "项目进度",
+  "usingComponents": {
+    "tag": "/components/tag/tag",
+    "modal": "/components/modal/modal",
+    "bottom-sheet": "/components/bottom-sheet/bottom-sheet",
+    "file-upload": "/components/file-upload/file-upload",
+    "skeleton-loading": "/components/skeleton-loading/skeleton-loading"
+  }
+}

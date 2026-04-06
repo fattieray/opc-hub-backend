@@ -1,0 +1,94 @@
+<!-- Attendance Report Page -->
+<view class="attendance-report-page">
+  <!-- Group Buy Info Header -->
+  <view class="group-header">
+    <text class="group-title">{{groupBuy.title}}</text>
+    <view class="rule-info">
+      <text class="rule-icon">📋</text>
+      <text class="rule-text">打卡规则：每{{ruleFrequency}}至少 {{ruleCount}} 次</text>
+    </view>
+  </view>
+
+  <!-- Overall Attendance Rate -->
+  <view class="rate-section">
+    <text class="rate-label">整体出勤率</text>
+    <view class="rate-circle-container">
+      <view class="rate-circle" style="--rate: {{overallRate}}%;">
+        <text class="rate-value">{{overallRate}}%</text>
+      </view>
+    </view>
+    <view class="rate-status">
+      <text class="rate-status-text {{overallRate >= 80 ? 'good' : 'warning'}}">
+        {{overallRate >= 80 ? '✅ 达标' : '⚠️ 需提升'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- Member Attendance Table -->
+  <view class="member-section">
+    <view class="section-header">
+      <text class="section-title">成员出勤详情</text>
+      <text class="member-count">{{members.length}}人</text>
+    </view>
+    <view class="member-list">
+      <view class="member-row" wx:for="{{members}}" wx:key="id" bindtap="onMemberTap" data-id="{{item.id}}">
+        <image class="member-avatar" src="{{item.avatar || '/assets/icons/default-avatar.png'}}" mode="aspectFill" />
+        <view class="member-info">
+          <view class="member-name-row">
+            <text class="member-name">{{item.nickname}}</text>
+            <view class="leader-badge" wx:if="{{item.role === 'leader'}}">
+              <text class="leader-badge-text">团长</text>
+            </view>
+          </view>
+          <text class="member-stats">打卡 {{item.checkIns}} 次 · 缺勤 {{item.missed}} 次</text>
+        </view>
+        <text class="member-rate" style="color: {{item.rate >= 80 ? '#22C55E' : item.rate >= 60 ? '#F59E0B' : '#EF4444'}};">
+          {{item.rate}}%
+        </text>
+        <view class="member-status {{item.status}}">
+          <text class="status-text">{{item.statusText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Pending Verifications (only for leader) -->
+  <view class="verification-section" wx:if="{{isLeader && pendingVerifications.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">⏳ 待审核打卡</text>
+      <text class="verification-count">{{pendingVerifications.length}}</text>
+    </view>
+    <view class="verification-list">
+      <view class="verification-item" wx:for="{{pendingVerifications}}" wx:key="id">
+        <view class="verification-header">
+          <image class="verification-avatar" src="{{item.avatar || '/assets/icons/default-avatar.png'}}" mode="aspectFill" />
+          <view class="verification-user">
+            <text class="verification-name">{{item.nickname}}</text>
+            <text class="verification-date">{{item.checkInDate}}</text>
+          </view>
+        </view>
+        <view class="verification-notes">
+          <text class="notes-text">"{{item.notes}}"</text>
+        </view>
+        <view class="verification-actions">
+          <view class="action-btn reject" bindtap="onRejectVerification" data-id="{{item.id}}">
+            <text class="action-btn-text">✗ 拒绝</text>
+          </view>
+          <view class="action-btn approve" bindtap="onApproveVerification" data-id="{{item.id}}">
+            <text class="action-btn-text">✓ 通过</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Action Buttons -->
+  <view class="action-section">
+    <view class="action-btn secondary" bindtap="onViewMyCheckins">
+      <text class="action-btn-text">查看我的打卡记录</text>
+    </view>
+  </view>
+
+  <!-- Bottom Padding -->
+  <view class="bottom-padding"></view>
+</view>

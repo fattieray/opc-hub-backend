@@ -1,0 +1,144 @@
+<view class="home-page">
+  <!-- Search Bar -->
+  <view class="search-section">
+    <view class="search-bar" bindtap="onSearchTap">
+      <view class="search-icon">🔍</view>
+      <text class="search-placeholder">搜索课程、需求、专家...</text>
+      <view class="search-trending" wx:if="{{trendingKeywords.length > 0}}">
+        <text class="trending-text">{{trendingKeywords[0]}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Category Tabs -->
+  <view class="category-tabs">
+    <view 
+      class="tab-item {{activeTab === 'all' ? 'active' : ''}}" 
+      bindtap="onTabChange"
+      data-tab="all"
+    >
+      <text class="tab-text">全部</text>
+      <view class="tab-indicator" wx:if="{{activeTab === 'all'}}"></view>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'course' ? 'active' : ''}}" 
+      bindtap="onTabChange"
+      data-tab="course"
+    >
+      <text class="tab-text">课程</text>
+      <view class="tab-indicator" wx:if="{{activeTab === 'course'}}"></view>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'order' ? 'active' : ''}}" 
+      bindtap="onTabChange"
+      data-tab="order"
+    >
+      <text class="tab-text">需求</text>
+      <view class="tab-indicator" wx:if="{{activeTab === 'order'}}"></view>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'opc' ? 'active' : ''}}" 
+      bindtap="onTabChange"
+      data-tab="opc"
+    >
+      <text class="tab-text">OPC</text>
+      <view class="tab-indicator" wx:if="{{activeTab === 'opc'}}"></view>
+    </view>
+  </view>
+
+  <!-- Feed Content -->
+  <view class="feed-content">
+    <!-- Loading State -->
+    <view class="loading-state" wx:if="{{isLoading && feedItems.length === 0}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- Empty State -->
+    <view class="empty-state" wx:if="{{!isLoading && feedItems.length === 0}}">
+      <view class="empty-icon">📭</view>
+      <text class="empty-title">暂无内容</text>
+      <text class="empty-desc">换个分类看看吧</text>
+    </view>
+
+    <!-- Waterfall Feed -->
+    <waterfall-layout 
+      wx:if="{{feedItems.length > 0}}"
+      items="{{feedItems}}"
+      bind:itemtap="onItemTap"
+    >
+      <view slot="item" slot-scope="props">
+        <!-- Order Card -->
+        <order-card 
+          wx:if="{{props.item.type === 'order'}}"
+          orderId="{{props.item.id}}"
+          title="{{props.item.title}}"
+          category="{{props.item.category}}"
+          budget="{{props.item.budget}}"
+          timeline="{{props.item.timeline}}"
+          status="{{props.item.status}}"
+          skills="{{props.item.skills}}"
+          publisher="{{props.item.publisher}}"
+          publishedAt="{{props.item.publishedAt}}"
+          applicationCount="{{props.item.applicationCount}}"
+          bind:tap="onOrderTap"
+        />
+        
+        <!-- Course Card -->
+        <course-card 
+          wx:if="{{props.item.type === 'course'}}"
+          courseId="{{props.item.id}}"
+          title="{{props.item.title}}"
+          coverImage="{{props.item.coverImage}}"
+          provider="{{props.item.provider}}"
+          price="{{props.item.price}}"
+          originalPrice="{{props.item.originalPrice}}"
+          enrollmentCount="{{props.item.enrollmentCount}}"
+          rating="{{props.item.rating}}"
+          category="{{props.item.category}}"
+          bind:tap="onCourseTap"
+        />
+        
+        <!-- OPC Card -->
+        <opc-card 
+          wx:if="{{props.item.type === 'opc'}}"
+          userId="{{props.item.id}}"
+          name="{{props.item.name}}"
+          title="{{props.item.title}}"
+          avatar="{{props.item.avatar}}"
+          rating="{{props.item.rating}}"
+          ratingCount="{{props.item.ratingCount}}"
+          skills="{{props.item.skills}}"
+          completedOrders="{{props.item.completedOrders}}"
+          responseRate="{{props.item.responseRate}}"
+          isVerified="{{props.item.isVerified}}"
+          isOnline="{{props.item.isOnline}}"
+          bind:tap="onOpcTap"
+        />
+        
+        <!-- Group Buy Card -->
+        <group-buy-card 
+          wx:if="{{props.item.type === 'group_buy'}}"
+          groupBuyId="{{props.item.id}}"
+          title="{{props.item.title}}"
+          category="{{props.item.category}}"
+          leaderName="{{props.item.leaderName}}"
+          leaderAvatar="{{props.item.leaderAvatar}}"
+          currentMembers="{{props.item.currentMembers}}"
+          targetMembers="{{props.item.targetMembers}}"
+          currentPrice="{{props.item.currentPrice}}"
+          originalPrice="{{props.item.originalPrice}}"
+          deadline="{{props.item.deadline}}"
+          status="{{props.item.status}}"
+          bind:tap="onGroupBuyTap"
+        />
+      </view>
+    </waterfall-layout>
+
+    <!-- Load More -->
+    <view class="load-more" wx:if="{{feedItems.length > 0}}">
+      <view class="load-more-spinner" wx:if="{{isLoadingMore}}"></view>
+      <text class="load-more-text">{{isLoadingMore ? '加载中...' : (hasMore ? '上拉加载更多' : '已经到底了')}}</text>
+    </view>
+  </view>
+</view>

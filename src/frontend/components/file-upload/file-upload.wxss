@@ -1,0 +1,123 @@
+/* File Upload Component */
+.file-upload {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* File List */
+.file-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* File Item */
+.file-item {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-gray-100);
+}
+
+/* Image Preview */
+.file-preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* File Preview */
+.file-preview-file {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+}
+
+.file-icon {
+  font-size: 40rpx;
+  margin-bottom: var(--space-1);
+}
+
+.file-name {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Delete Button */
+.file-delete {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-icon {
+  color: var(--text-inverse);
+  font-size: 28rpx;
+  line-height: 1;
+}
+
+/* Upload Progress */
+.file-uploading {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6rpx;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.upload-progress {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 0.2s ease;
+}
+
+/* Upload Button */
+.upload-btn {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: var(--radius-md);
+  background: var(--color-gray-100);
+  border: 2rpx dashed var(--color-gray-300);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.upload-btn:active {
+  background: var(--color-gray-200);
+  border-color: var(--color-gray-400);
+}
+
+.upload-icon {
+  font-size: 48rpx;
+  color: var(--text-tertiary);
+  line-height: 1;
+  margin-bottom: var(--space-1);
+}
+
+.upload-text {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}

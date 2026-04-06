@@ -1,0 +1,51 @@
+<view class="input-field {{error ? 'input-error' : ''}} {{disabled ? 'input-disabled' : ''}}">
+  <!-- Label -->
+  <view wx:if="{{label}}" class="input-label">
+    {{label}}
+    <text wx:if="{{required}}" class="input-required">*</text>
+  </view>
+  
+  <!-- Input Container -->
+  <view class="input-container">
+    <!-- Left Icon -->
+    <image wx:if="{{leftIcon}}" class="input-icon input-icon-left" src="{{leftIcon}}" mode="aspectFit"/>
+    
+    <!-- Input Element -->
+    <input
+      class="input-element"
+      type="{{type}}"
+      value="{{value}}"
+      placeholder="{{placeholder}}"
+      placeholder-class="input-placeholder"
+      maxlength="{{maxlength}}"
+      disabled="{{disabled}}"
+      focus="{{focus}}"
+      password="{{type === 'password'}}"
+      bindinput="onInput"
+      bindfocus="onFocus"
+      bindblur="onBlur"
+      bindconfirm="onConfirm"
+    />
+    
+    <!-- Clear Button -->
+    <view wx:if="{{showClear && value && !disabled}}" class="input-clear" bindtap="onClear">
+      <view class="clear-icon">
+        <view class="clear-line"></view>
+        <view class="clear-line"></view>
+      </view>
+    </view>
+    
+    <!-- Right Icon -->
+    <image wx:if="{{rightIcon}}" class="input-icon input-icon-right" src="{{rightIcon}}" mode="aspectFit" bindtap="onRightIconTap"/>
+  </view>
+  
+  <!-- Error Message -->
+  <view wx:if="{{error && errorMessage}}" class="input-error-message">
+    {{errorMessage}}
+  </view>
+  
+  <!-- Character Count -->
+  <view wx:if="{{showCount && maxlength > 0}}" class="input-count">
+    {{value.length}}/{{maxlength}}
+  </view>
+</view>

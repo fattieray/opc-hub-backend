@@ -1,0 +1,266 @@
+<!-- Group Buy Detail Page -->
+<view class="group-buy-detail-page">
+  <!-- Loading State -->
+  <view class="loading-state" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- Detail Content -->
+  <block wx:if="{{!isLoading && groupBuy}}">
+    <!-- Header Section -->
+    <view class="header-section">
+      <view class="title-row">
+        <text class="group-title">{{groupBuy.title}}</text>
+        <tag type="category" text="{{groupBuy.category}}" color="coral"/>
+      </view>
+      
+      <!-- Leader Info -->
+      <view class="leader-section">
+        <image 
+          class="leader-avatar" 
+          src="{{groupBuy.leader.avatar || '/assets/icons/default-avatar.png'}}" 
+          mode="aspectFill"
+        />
+        <view class="leader-info">
+          <view class="leader-name-row">
+            <text class="leader-name">{{groupBuy.leader.name}}</text>
+            <view class="leader-badge">
+              <text class="badge-text">团长</text>
+            </view>
+          </view>
+          <text class="leader-desc">{{groupBuy.leader.bio || '学习爱好者'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Description -->
+    <view class="section description-section">
+      <view class="section-title">拼团描述</view>
+      <text class="description-text">{{groupBuy.description}}</text>
+    </view>
+
+    <!-- Progress Section -->
+    <view class="section progress-section">
+      <view class="section-title">招募进度</view>
+      <view class="progress-content">
+        <progress-bar 
+          percent="{{progressPercent}}"
+          height="8"
+          color="#FF4059"
+          showLabel="{{false}}"
+        />
+        <view class="progress-stats">
+          <text class="progress-numbers">{{groupBuy.currentMembers}}/{{groupBuy.targetMembers}}人</text>
+          <text class="progress-hint" wx:if="{{remainingMembers > 0}}">差{{remainingMembers}}人成团</text>
+          <text class="progress-hint success" wx:else>已成团</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Price Tier Visualization -->
+    <view class="section price-tier-section">
+      <view class="section-title">价格阶梯</view>
+      <view class="tier-list">
+        <view 
+          class="tier-item {{currentTier >= index ? 'active' : ''}}" 
+          wx:for="{{groupBuy.priceTiers}}" 
+          wx:key="members"
+        >
+          <view class="tier-info">
+            <text class="tier-members">{{item.members}}人</text>
+            <text class="tier-price">¥{{item.price}}/人</text>
+          </view>
+          <view class="tier-progress" wx:if="{{currentTier === index}}">
+            <text class="tier-current">当前</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Members Section -->
+    <view class="section members-section">
+      <view class="section-header">
+        <text class="section-title">已加入成员</text>
+        <text class="member-count">{{groupBuy.currentMembers}}人</text>
+      </view>
+      <view class="members-avatars">
+        <view 
+          class="member-avatar-wrapper"
+          wx:for="{{displayMembers}}" 
+          wx:key="id"
+        >
+          <image 
+            class="member-avatar"
+            src="{{item.avatar || '/assets/icons/default-avatar.png'}}"
+            mode="aspectFill"
+          />
+        </view>
+        <view class="member-more" wx:if="{{groupBuy.currentMembers > 8}}">
+          <text class="member-more-text">+{{groupBuy.currentMembers - 8}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Deadline -->
+    <view class="section deadline-section">
+      <view class="deadline-item">
+        <text class="deadline-icon">⏰</text>
+        <text class="deadline-label">招募截止</text>
+        <text class="deadline-value">{{deadlineText}}</text>
+      </view>
+    </view>
+
+    <!-- Payment Status Badge (for in_progress status) -->
+    <view class="section payment-status-section" wx:if="{{groupBuy.status === 'in_progress'}}">
+      <view class="payment-status-header">
+        <text class="payment-status-title">支付状态</text>
+        <view class="payment-status-badge {{paymentStatus}}">
+          <text class="badge-text">{{paymentStatusText}}</text>
+        </view>
+      </view>
+      <view class="payment-status-info" wx:if="{{paymentInfo}}">
+        <text class="payment-amount">已支付 ¥{{paymentInfo.amount}}</text>
+        <text class="payment-method">{{paymentInfo.methodName}}</text>
+      </view>
+    </view>
+
+    <!-- Check-in Section (for in_progress status) -->
+    <view class="section checkin-section" wx:if="{{groupBuy.status === 'in_progress'}}">
+      <view class="section-header">
+        <text class="section-title">学习打卡</text>
+        <view class="checkin-streak">
+          <text class="streak-icon">🔥</text>
+          <text class="streak-count">{{checkinStreak}}</text>
+          <text class="streak-unit">天</text>
+        </view>
+      </view>
+      <view class="checkin-status">
+        <view class="checkin-today">
+          <text class="checkin-label">今日状态</text>
+          <text class="checkin-value {{todayCheckedIn ? 'done' : ''}}">{{todayCheckedIn ? '✓ 已打卡' : '未打卡'}}</text>
+        </view>
+        <view class="checkin-btn" bindtap="onGoCheckin">
+          <text class="checkin-btn-text">去打卡</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Escrow Info Card (for in_progress status) -->
+    <view class="section escrow-section" wx:if="{{groupBuy.status === 'in_progress' && escrowInfo}}">
+      <view class="escrow-header">
+        <text class="escrow-icon">🔒</text>
+        <text class="escrow-title">资金托管</text>
+      </view>
+      <view class="escrow-info">
+        <view class="escrow-amount">
+          <text class="escrow-label">托管金额</text>
+          <text class="escrow-value">¥{{escrowInfo.held}}</text>
+        </view>
+        <view class="escrow-conditions">
+          <text class="condition-item">里程碑 {{escrowInfo.milestonesDone}}/{{escrowInfo.milestonesTotal}}</text>
+          <text class="condition-item">出勤率 {{escrowInfo.attendanceRate}}%</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Instructor Applications (if pending_vote) -->
+    <view class="section applications-section" wx:if="{{groupBuy.status === 'pending_vote' && applications.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">讲师申请</text>
+        <text class="application-count">{{applications.length}}人申请</text>
+      </view>
+      <view class="application-list">
+        <view 
+          class="application-card" 
+          wx:for="{{applications}}" 
+          wx:key="id"
+        >
+          <image class="applicant-avatar" src="{{item.avatar}}" mode="aspectFill"/>
+          <view class="applicant-info">
+            <text class="applicant-name">{{item.name}}</text>
+            <view class="applicant-stats">
+              <text class="applicant-rating">⭐ {{item.rating}}</text>
+              <text class="applicant-orders">{{item.completedOrders}}单</text>
+            </view>
+          </view>
+          <view class="vote-btn" bindtap="onVote" data-id="{{item.id}}">
+            <text class="vote-btn-text">去投票</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Skills -->
+    <view class="section skills-section" wx:if="{{groupBuy.skills.length > 0}}">
+      <view class="section-title">期望技能</view>
+      <view class="skills-list">
+        <block wx:for="{{groupBuy.skills}}" wx:key="index">
+          <tag type="skill" text="{{item}}" color="blue"/>
+        </block>
+      </view>
+    </view>
+
+    <!-- Bottom Padding -->
+    <view class="bottom-padding"></view>
+  </block>
+
+  <!-- Empty State -->
+  <view class="empty-state" wx:if="{{!isLoading && !groupBuy}}">
+    <text class="empty-icon">😅</text>
+    <text class="empty-title">拼团不存在</text>
+    <text class="empty-desc">该拼团可能已被删除</text>
+  </view>
+</view>
+
+<!-- Bottom Action Bar -->
+<view class="bottom-bar safe-area-bottom" wx:if="{{!isLoading && groupBuy}}">
+  <!-- Recruiting Status -->
+  <block wx:if="{{groupBuy.status === 'recruiting'}}">
+    <view class="price-display">
+      <text class="price-symbol">¥</text>
+      <text class="price-value">{{groupBuy.currentPrice}}</text>
+      <text class="price-unit">/人</text>
+    </view>
+    <view class="action-buttons">
+      <view class="action-btn secondary" bindtap="onInvite">
+        <text class="action-btn-text">邀请好友</text>
+      </view>
+      <view class="action-btn primary" bindtap="onJoin">
+        <text class="action-btn-text">加入拼团</text>
+      </view>
+    </view>
+  </block>
+  
+  <!-- Pending Vote Status -->
+  <block wx:elif="{{groupBuy.status === 'pending_vote'}}">
+    <view class="vote-hint">
+      <text class="vote-hint-text">等待成员投票选择讲师</text>
+    </view>
+    <view class="action-btn primary" bindtap="onGoVote">
+      <text class="action-btn-text">去投票</text>
+    </view>
+  </block>
+  
+  <!-- In Progress Status -->
+  <block wx:elif="{{groupBuy.status === 'in_progress'}}">
+    <view class="action-buttons">
+      <view class="action-btn secondary" bindtap="onViewProgress">
+        <text class="action-btn-text">查看进度</text>
+      </view>
+      <view class="action-btn secondary" bindtap="onViewAttendance">
+        <text class="action-btn-text">出勤报告</text>
+      </view>
+    </view>
+  </block>
+  
+  <!-- Completed Status -->
+  <block wx:elif="{{groupBuy.status === 'completed'}}">
+    <view class="status-hint">
+      <text class="status-hint-text">拼团已完成</text>
+    </view>
+    <view class="action-btn secondary" bindtap="onViewDetail">
+      <text class="action-btn-text">查看详情</text>
+    </view>
+  </block>
+</view>

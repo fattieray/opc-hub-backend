@@ -1,0 +1,121 @@
+<!-- Group Buy Create Page - Conversational Flow -->
+<view class="group-buy-create-page">
+  <!-- Step Indicator -->
+  <view class="step-header">
+    <step-indicator steps="{{stepLabels}}" currentStep="{{currentStepIndex}}"/>
+    <view class="step-hint">第 {{currentTurn}} / 7 步</view>
+  </view>
+
+  <!-- Chat Container -->
+  <scroll-view 
+    class="chat-container" 
+    scroll-y 
+    scroll-into-view="{{scrollToView}}"
+  >
+    <view class="chat-messages">
+      <block wx:for="{{messages}}" wx:key="id">
+        <chat-bubble 
+          type="{{item.type}}"
+          content="{{item.content}}"
+          agent-name="{{item.agentName}}"
+          show-timestamp="{{item.showTimestamp}}"
+          timestamp="{{item.timestamp}}"
+        />
+      </block>
+      
+      <!-- Typing indicator -->
+      <chat-bubble 
+        wx:if="{{isAgentTyping}}"
+        type="agent"
+        loading="{{true}}"
+        agent-name="拼团助手"
+      />
+    </view>
+    
+    <view id="scroll-bottom"></view>
+  </scroll-view>
+
+  <!-- Quick Replies -->
+  <view class="quick-replies" wx:if="{{quickReplies.length > 0 && !isAgentTyping && !isCompleted}}">
+    <quick-reply 
+      options="{{quickReplies}}"
+      bind:select="onQuickReplySelect"
+    />
+  </view>
+
+  <!-- Input Area -->
+  <view class="input-area safe-area-bottom" wx:if="{{!isCompleted}}">
+    <input 
+      class="message-input"
+      placeholder="输入您的回复..."
+      value="{{inputValue}}"
+      bindinput="onInputChange"
+      bindconfirm="onSend"
+      confirm-type="send"
+    />
+    <view class="send-btn {{inputValue ? 'active' : ''}}" bindtap="onSend">
+      发送
+    </view>
+  </view>
+
+  <!-- Group Summary (on completion) -->
+  <view class="group-summary" wx:if="{{isCompleted && groupSummary}}">
+    <view class="summary-card">
+      <view class="summary-title">拼团确认</view>
+      
+      <view class="summary-item">
+        <view class="summary-label">标题</view>
+        <view class="summary-value">{{groupSummary.title}}</view>
+      </view>
+      
+      <view class="summary-item">
+        <view class="summary-label">方向</view>
+        <view class="summary-value">{{groupSummary.category}}</view>
+      </view>
+      
+      <view class="summary-item">
+        <view class="summary-label">目标人数</view>
+        <view class="summary-value">{{groupSummary.targetMembers}}人</view>
+      </view>
+      
+      <view class="summary-item">
+        <view class="summary-label">预算/人</view>
+        <view class="summary-value">¥{{groupSummary.budgetPerPerson}}</view>
+      </view>
+      
+      <view class="summary-item">
+        <view class="summary-label">期望技能</view>
+        <view class="summary-value">
+          <block wx:for="{{groupSummary.skills}}" wx:key="index">
+            <tag type="skill" text="{{item}}" color="blue"/>
+          </block>
+        </view>
+      </view>
+      
+      <view class="summary-item">
+        <view class="summary-label">截止日期</view>
+        <view class="summary-value">{{groupSummary.deadline}}</view>
+      </view>
+      
+      <view class="summary-item full">
+        <view class="summary-label">描述</view>
+        <view class="summary-value desc">{{groupSummary.description}}</view>
+      </view>
+    </view>
+    
+    <view class="summary-actions">
+      <view class="action-btn secondary" bindtap="onEditSummary">修改</view>
+      <view class="action-btn primary" bindtap="onConfirmPublish">确认发起</view>
+    </view>
+  </view>
+</view>
+
+<!-- Confirm Publish Modal -->
+<modal 
+  visible="{{showConfirmModal}}"
+  title="确认发起"
+  content="确定发起此拼团吗？发起后将在学习中心展示，等待其他成员加入。"
+  confirmText="确认发起"
+  bind:confirm="confirmPublish"
+  bind:cancel="cancelPublish"
+/>

@@ -1,0 +1,139 @@
+/* Order Card Component */
+.order-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.order-card:active {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-md);
+}
+
+/* Status Badge */
+.order-status-badge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+/* Title */
+.order-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--space-3);
+  padding-right: var(--space-8);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Category */
+.order-category {
+  margin-bottom: var(--space-3);
+}
+
+/* Budget */
+.order-budget {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.budget-icon {
+  width: 28rpx;
+  height: 28rpx;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xs);
+  color: var(--text-inverse);
+  font-weight: var(--font-weight-bold);
+  margin-right: var(--space-2);
+}
+
+.budget-text {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+}
+
+/* Timeline */
+.order-timeline {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.timeline-icon {
+  font-size: var(--font-size-sm);
+  margin-right: var(--space-2);
+}
+
+.timeline-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+/* Skills */
+.order-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+/* Footer */
+.order-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-3);
+  border-top: 1rpx solid var(--color-gray-100);
+}
+
+.order-publisher {
+  display: flex;
+  align-items: center;
+}
+
+.publisher-avatar {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: var(--radius-full);
+  margin-right: var(--space-2);
+  background: var(--color-gray-200);
+}
+
+.publisher-name {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.order-applications {
+  display: flex;
+  align-items: center;
+}
+
+.applications-count {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.order-time {
+  display: flex;
+  align-items: center;
+}
+
+.time-text {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}

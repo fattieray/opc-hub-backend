@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "我的课程",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "progress-bar": "../../components/progress-bar/progress-bar",
+    "custom-button": "../../components/custom-button/custom-button"
+  }
+}

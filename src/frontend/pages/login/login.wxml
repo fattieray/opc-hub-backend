@@ -1,0 +1,58 @@
+<view class="login-page">
+  <!-- Background -->
+  <view class="login-bg">
+    <view class="bg-gradient"></view>
+    <view class="bg-pattern"></view>
+  </view>
+  
+  <!-- Content -->
+  <view class="login-content">
+    <!-- Logo Section -->
+    <view class="logo-section">
+      <view class="logo-container">
+        <view class="logo-icon">
+          <text class="logo-text">OPC</text>
+        </view>
+      </view>
+      <view class="brand-name">OPC Hub</view>
+      <view class="brand-tagline">Connect. Learn. Earn.</view>
+    </view>
+    
+    <!-- Login Options -->
+    <view class="login-options">
+      <!-- WeChat Login Button -->
+      <custom-button
+        class="login-btn"
+        text="微信一键登录"
+        type="primary"
+        size="large"
+        block="true"
+        loading="{{isLoading}}"
+        bind:tap="onWeChatLogin"
+      />
+      
+      <!-- Phone Login Option -->
+      <view class="phone-login" bindtap="onPhoneLogin">
+        <text class="phone-login-text">手机号登录</text>
+      </view>
+    </view>
+    
+    <!-- Terms Agreement -->
+    <view class="terms-section">
+      <view class="terms-checkbox {{agreed ? 'terms-checked' : ''}}" bindtap="onToggleAgreement">
+        <view class="checkbox-inner" wx:if="{{agreed}}"></view>
+      </view>
+      <view class="terms-text">
+        <text>我已阅读并同意</text>
+        <text class="terms-link" bindtap="onViewUserAgreement">《用户协议》</text>
+        <text>和</text>
+        <text class="terms-link" bindtap="onViewPrivacyPolicy">《隐私政策》</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- Footer -->
+  <view class="login-footer">
+    <text class="footer-text">OPC Hub v4.0</text>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "我的",
+  "usingComponents": {
+    "stat-card": "/components/stat-card/stat-card",
+    "tag": "/components/tag/tag"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

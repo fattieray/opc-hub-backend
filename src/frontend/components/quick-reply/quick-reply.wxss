@@ -1,0 +1,43 @@
+/* Quick Reply Component */
+.quick-reply-container {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.quick-reply-list {
+  display: inline-flex;
+  padding: var(--space-3) var(--space-4);
+  gap: var(--space-3);
+}
+
+/* Quick Reply Chip */
+.quick-reply-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 72rpx;
+  padding: 0 var(--space-5);
+  background: var(--bg-card);
+  border: 2rpx solid var(--color-primary);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+  white-space: nowrap;
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.quick-reply-chip:active {
+  transform: scale(0.95);
+  background: var(--color-primary-bg);
+}
+
+/* Selected State */
+.chip-selected {
+  background: var(--color-primary);
+  color: var(--text-inverse);
+}
+
+.chip-selected:active {
+  background: var(--color-primary-dark);
+}

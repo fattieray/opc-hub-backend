@@ -1,0 +1,103 @@
+<!-- Payment Checkout Page -->
+<view class="payment-checkout-page">
+  <!-- Order Summary -->
+  <view class="summary-section">
+    <view class="section-title">订单信息</view>
+    <view class="order-card">
+      <view class="order-info">
+        <text class="order-title">{{groupBuy.title}}</text>
+        <text class="order-meta">{{groupBuy.category}} · {{groupBuy.currentMembers}}人已加入</text>
+      </view>
+      <view class="order-price">
+        <text class="price-current">¥{{groupBuy.currentPrice}}</text>
+        <text class="price-original">¥{{groupBuy.originalPrice}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Price Breakdown -->
+  <view class="breakdown-section">
+    <view class="section-title">费用明细</view>
+    <view class="breakdown-list">
+      <view class="breakdown-row">
+        <text class="breakdown-label">课程费用</text>
+        <text class="breakdown-value">¥{{courseFee}}</text>
+      </view>
+      <view class="breakdown-row">
+        <text class="breakdown-label">平台服务费 (5%)</text>
+        <text class="breakdown-value">¥{{serviceFee}}</text>
+      </view>
+      <view class="breakdown-row total">
+        <text class="breakdown-label">合计</text>
+        <text class="breakdown-value">¥{{totalAmount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Payment Method Selector -->
+  <view class="method-section">
+    <view class="section-title">支付方式</view>
+    <view class="method-list">
+      <view 
+        class="method-item {{selectedMethod === 'wechat_pay' ? 'selected' : ''}}" 
+        bindtap="onSelectMethod" 
+        data-method="wechat_pay"
+      >
+        <text class="method-icon">💚</text>
+        <text class="method-name">微信支付</text>
+        <view class="method-check">
+          <text class="check-icon" wx:if="{{selectedMethod === 'wechat_pay'}}">✓</text>
+        </view>
+      </view>
+      <view 
+        class="method-item {{selectedMethod === 'alipay' ? 'selected' : ''}}" 
+        bindtap="onSelectMethod" 
+        data-method="alipay"
+      >
+        <text class="method-icon">🔵</text>
+        <text class="method-name">支付宝</text>
+        <view class="method-check">
+          <text class="check-icon" wx:if="{{selectedMethod === 'alipay'}}">✓</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Escrow Trust Notice -->
+  <view class="escrow-notice">
+    <view class="notice-title">
+      <text class="notice-icon">🔒</text>
+      <text class="notice-text">资金托管保障</text>
+    </view>
+    <text class="notice-desc">资金将由平台托管，课程完成并通过考核后释放给老师</text>
+  </view>
+
+  <!-- Escrow Release Conditions -->
+  <view class="conditions-section">
+    <view class="section-title">📋 托管释放条件</view>
+    <view class="conditions-list">
+      <view class="condition-item">
+        <text class="condition-check">✓</text>
+        <text class="condition-text">课程全部里程碑完成</text>
+      </view>
+      <view class="condition-item">
+        <text class="condition-check">✓</text>
+        <text class="condition-text">出勤率达到 80% 以上</text>
+      </view>
+    </view>
+    <view class="conditions-hint">
+      <text class="hint-icon">💡</text>
+      <text class="hint-text">释放条件达成后，托管金额将自动释放给授课老师</text>
+    </view>
+  </view>
+
+  <!-- Bottom Padding -->
+  <view class="bottom-padding"></view>
+</view>
+
+<!-- Bottom Action Bar -->
+<view class="bottom-bar safe-area-bottom">
+  <view class="confirm-btn" bindtap="onConfirmPay">
+    <text class="confirm-btn-text">确认支付 ¥{{totalAmount}}</text>
+  </view>
+</view>

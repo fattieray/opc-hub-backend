@@ -1,0 +1,32 @@
+<!-- Modal Component - Confirmation/Alert Dialog -->
+<view class="modal-overlay {{visible ? 'visible' : ''}}" bindtap="onOverlayTap" catchtouchmove="preventMove">
+  <view class="modal-container {{visible ? 'visible' : ''}}" catchtap="preventBubble">
+    <!-- Title -->
+    <view class="modal-title" wx:if="{{title}}">{{title}}</view>
+    
+    <!-- Content -->
+    <view class="modal-content">
+      <text class="modal-content-text">{{content}}</text>
+      <slot></slot>
+    </view>
+    
+    <!-- Actions -->
+    <view class="modal-actions {{showCancel ? 'dual' : 'single'}}">
+      <view 
+        wx:if="{{showCancel}}" 
+        class="modal-btn modal-btn-cancel" 
+        hover-class="modal-btn-hover"
+        bindtap="onCancel"
+      >
+        <text>{{cancelText}}</text>
+      </view>
+      <view 
+        class="modal-btn modal-btn-confirm" 
+        hover-class="modal-btn-hover"
+        bindtap="onConfirm"
+      >
+        <text>{{confirmText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,142 @@
+<!-- Payment History Page -->
+<view class="payment-history-page">
+  <!-- Filter Tabs -->
+  <view class="filter-tabs">
+    <view 
+      class="filter-tab {{currentFilter === 'all' ? 'active' : ''}}" 
+      bindtap="onFilterChange" 
+      data-filter="all"
+    >
+      <text class="tab-text">全部</text>
+    </view>
+    <view 
+      class="filter-tab {{currentFilter === 'paid' ? 'active' : ''}}" 
+      bindtap="onFilterChange" 
+      data-filter="paid"
+    >
+      <text class="tab-text">已支付</text>
+    </view>
+    <view 
+      class="filter-tab {{currentFilter === 'escrow_held' ? 'active' : ''}}" 
+      bindtap="onFilterChange" 
+      data-filter="escrow_held"
+    >
+      <text class="tab-text">托管中</text>
+    </view>
+    <view 
+      class="filter-tab {{currentFilter === 'released' ? 'active' : ''}}" 
+      bindtap="onFilterChange" 
+      data-filter="released"
+    >
+      <text class="tab-text">已释放</text>
+    </view>
+    <view 
+      class="filter-tab {{currentFilter === 'refunded' ? 'active' : ''}}" 
+      bindtap="onFilterChange" 
+      data-filter="refunded"
+    >
+      <text class="tab-text">已退款</text>
+    </view>
+  </view>
+
+  <!-- Transaction List -->
+  <scroll-view class="transaction-list" scroll-y>
+    <block wx:if="{{filteredTransactions.length > 0}}">
+      <view 
+        class="transaction-item" 
+        wx:for="{{filteredTransactions}}" 
+        wx:key="id"
+        bindtap="onToggleDetail"
+        data-id="{{item.id}}"
+      >
+        <!-- Transaction Header -->
+        <view class="transaction-header">
+          <view class="transaction-info">
+            <text class="transaction-title">{{item.title}}</text>
+            <text class="transaction-meta">{{item.paidAt}} · {{item.methodIcon}} {{item.methodName}}</text>
+          </view>
+          <view class="transaction-right">
+            <text class="transaction-amount">¥{{item.total}}</text>
+            <view class="transaction-status {{item.status}}">
+              <text class="status-text">{{item.statusText}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- Transaction Detail (Expandable) -->
+        <view class="transaction-detail" wx:if="{{item.expanded}}">
+          <!-- Escrow Info -->
+          <block wx:if="{{item.escrow}}">
+            <view class="detail-section">
+              <text class="detail-label">托管状态</text>
+              <view class="escrow-info">
+                <view class="escrow-row">
+                  <text class="escrow-label">托管金额</text>
+                  <text class="escrow-value">¥{{item.escrow.held}}</text>
+                </view>
+                <view class="escrow-row">
+                  <text class="escrow-label">已释放</text>
+                  <text class="escrow-value released">¥{{item.escrow.released}}</text>
+                </view>
+              </view>
+            </view>
+
+            <view class="detail-section">
+              <text class="detail-label">释放条件进度</text>
+              <view class="progress-info">
+                <view class="progress-row">
+                  <text class="progress-label">里程碑</text>
+                  <view class="progress-bar">
+                    <view class="progress-fill" style="width: {{item.escrow.milestonePercent}}%;"></view>
+                  </view>
+                  <text class="progress-value">{{item.escrow.milestonesDone}}/{{item.escrow.milestonesTotal}}</text>
+                </view>
+                <view class="progress-row">
+                  <text class="progress-label">出勤率</text>
+                  <view class="progress-bar">
+                    <view class="progress-fill {{item.escrow.attendanceCurrent >= 80 ? 'success' : 'warning'}}" style="width: {{item.escrow.attendanceCurrent}}%;"></view>
+                  </view>
+                  <text class="progress-value">{{item.escrow.attendanceCurrent}}%</text>
+                </view>
+              </view>
+            </view>
+          </block>
+
+          <!-- Fee Breakdown -->
+          <block wx:else>
+            <view class="detail-section">
+              <view class="fee-row">
+                <text class="fee-label">课程费用</text>
+                <text class="fee-value">¥{{item.amount}}</text>
+              </view>
+              <view class="fee-row">
+                <text class="fee-label">平台服务费</text>
+                <text class="fee-value">¥{{item.fee}}</text>
+              </view>
+            </view>
+          </block>
+
+          <!-- Action Buttons -->
+          <view class="detail-actions">
+            <view class="action-btn secondary" bindtap="onViewGroupBuy" data-id="{{item.groupBuyId}}" wx:if="{{item.groupBuyId}}">
+              <text class="action-btn-text">查看详情</text>
+            </view>
+            <view class="action-btn refund" bindtap="onRefund" data-id="{{item.id}}" wx:if="{{item.status === 'escrow_held'}}">
+              <text class="action-btn-text">申请退款</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- Empty State -->
+    <view class="empty-state" wx:if="{{filteredTransactions.length === 0}}">
+      <text class="empty-icon">💳</text>
+      <text class="empty-title">暂无交易记录</text>
+      <text class="empty-desc">您还没有相关交易记录</text>
+    </view>
+
+    <!-- Bottom Padding -->
+    <view class="bottom-padding"></view>
+  </scroll-view>
+</view>

@@ -1,0 +1,168 @@
+<view class="learning-hub-page">
+  <!-- Header -->
+  <view class="page-header">
+    <text class="header-title">我的学习</text>
+    <view class="header-actions">
+      <view class="action-btn" bindtap="onViewAllCourses">
+        <text class="action-text">全部课程</text>
+        <text class="action-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Hot Group Buys Section -->
+  <view class="section hot-group-buys-section" wx:if="{{hotGroupBuys.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">🔥 热门拼团</text>
+      <view class="view-all" bindtap="onViewAllGroupBuys">
+        <text class="view-all-text">查看全部</text>
+        <text class="view-all-arrow">›</text>
+      </view>
+    </view>
+    <scroll-view 
+      class="group-buys-scroll" 
+      scroll-x 
+      enable-flex
+      show-scrollbar="{{false}}"
+    >
+      <view class="group-buys-list">
+        <view 
+          class="group-buy-item" 
+          wx:for="{{hotGroupBuys}}" 
+          wx:key="id"
+        >
+          <group-buy-card 
+            groupBuyId="{{item.id}}"
+            title="{{item.title}}"
+            category="{{item.category}}"
+            leaderName="{{item.leaderName}}"
+            leaderAvatar="{{item.leaderAvatar}}"
+            currentMembers="{{item.currentMembers}}"
+            targetMembers="{{item.targetMembers}}"
+            currentPrice="{{item.currentPrice}}"
+            originalPrice="{{item.originalPrice}}"
+            deadline="{{item.deadline}}"
+            status="{{item.status}}"
+            bind:tap="onGroupBuyTap"
+          />
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Active Courses Section -->
+  <view class="section active-courses-section">
+    <view class="section-header">
+      <text class="section-title">正在学习</text>
+      <text class="section-count" wx:if="{{activeCourses.length > 0}}">{{activeCourses.length}}门课程</text>
+    </view>
+
+    <!-- Empty State -->
+    <view class="empty-state" wx:if="{{!isLoading && activeCourses.length === 0}}">
+      <view class="empty-icon">📚</view>
+      <text class="empty-title">还没有开始学习的课程</text>
+      <text class="empty-desc">去推荐课程里看看吧</text>
+      <custom-button 
+        text="浏览课程" 
+        type="primary" 
+        size="medium"
+        bindtap="onBrowseCourses"
+      />
+    </view>
+
+    <!-- Active Courses Horizontal Scroll -->
+    <scroll-view 
+      wx:if="{{activeCourses.length > 0}}"
+      class="active-courses-scroll" 
+      scroll-x 
+      enable-flex
+      show-scrollbar="{{false}}"
+    >
+      <view class="active-courses-list">
+        <view 
+          class="active-course-item" 
+          wx:for="{{activeCourses}}" 
+          wx:key="id"
+          bindtap="onCourseTap"
+          data-course-id="{{item.id}}"
+        >
+          <image class="course-cover" src="{{item.coverImage || '/assets/icons/course-default.png'}}" mode="aspectFill"/>
+          <view class="course-info">
+            <text class="course-title">{{item.title}}</text>
+            <text class="course-provider">{{item.provider}}</text>
+            <view class="course-progress">
+              <progress-bar 
+                percent="{{item.progress}}" 
+                height="6"
+                color="#FF4059"
+                showLabel="{{false}}"
+              />
+              <text class="progress-text">{{item.progress}}%</text>
+            </view>
+            <text class="last-accessed">{{item.lastAccessedText}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Recommended Courses Section -->
+  <view class="section recommended-section">
+    <view class="section-header">
+      <text class="section-title">推荐课程</text>
+      <view class="view-all" bindtap="onViewAllCourses">
+        <text class="view-all-text">查看全部</text>
+        <text class="view-all-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- Loading State -->
+    <view class="loading-state" wx:if="{{isLoading}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- Recommended Courses Grid -->
+    <view class="recommended-grid" wx:if="{{!isLoading && recommendedCourses.length > 0}}">
+      <course-card 
+        wx:for="{{recommendedCourses}}" 
+        wx:key="id"
+        courseId="{{item.id}}"
+        title="{{item.title}}"
+        coverImage="{{item.coverImage}}"
+        provider="{{item.provider}}"
+        price="{{item.price}}"
+        originalPrice="{{item.originalPrice}}"
+        enrollmentCount="{{item.enrollmentCount}}"
+        rating="{{item.rating}}"
+        category="{{item.category}}"
+        bind:tap="onCourseTap"
+      />
+    </view>
+
+    <!-- Empty State -->
+    <view class="empty-state small" wx:if="{{!isLoading && recommendedCourses.length === 0}}">
+      <text class="empty-desc">暂无推荐课程</text>
+    </view>
+  </view>
+
+  <!-- Quick Actions -->
+  <view class="quick-actions">
+    <view class="action-card" bindtap="onAssessmentTap">
+      <view class="action-icon">🎯</view>
+      <view class="action-info">
+        <text class="action-title">职业测评</text>
+        <text class="action-desc">发现你的职业方向</text>
+      </view>
+      <text class="action-arrow">›</text>
+    </view>
+    <view class="action-card" bindtap="onCareerReportTap">
+      <view class="action-icon">📊</view>
+      <view class="action-info">
+        <text class="action-title">职业报告</text>
+        <text class="action-desc">查看你的技能分析</text>
+      </view>
+      <text class="action-arrow">›</text>
+    </view>
+  </view>
+</view>

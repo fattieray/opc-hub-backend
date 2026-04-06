@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "发现",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "waterfall-layout": "../../components/waterfall-layout/waterfall-layout",
+    "order-card": "../../components/order-card/order-card",
+    "course-card": "../../components/course-card/course-card",
+    "opc-card": "../../components/opc-card/opc-card",
+    "group-buy-card": "../../components/group-buy-card/group-buy-card"
+  }
+}

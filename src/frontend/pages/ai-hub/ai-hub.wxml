@@ -1,0 +1,84 @@
+<!-- AI Hub Page -->
+<view class="ai-hub-page">
+  <!-- Header Section -->
+  <view class="hub-header">
+    <view class="hub-title">智能助手</view>
+    <view class="hub-subtitle">AI为您提供全方位服务</view>
+  </view>
+
+  <!-- Agent Selection Grid -->
+  <view class="agents-section">
+    <view class="section-title">选择助手</view>
+    <view class="agents-grid">
+      <view 
+        wx:for="{{agents}}" 
+        wx:key="id"
+        class="agent-card card {{item.comingSoon ? 'agent-card-disabled' : ''}}"
+        data-agent="{{item}}"
+        bindtap="onAgentTap"
+      >
+        <view class="agent-icon">{{item.icon}}</view>
+        <view class="agent-name">{{item.name}}</view>
+        <view class="agent-subtitle">{{item.subtitle}}</view>
+        <view class="agent-description">{{item.description}}</view>
+        <view class="agent-action">
+          <view class="action-btn {{item.comingSoon ? 'action-btn-disabled' : ''}}">
+            {{item.comingSoon ? '即将开放' : '开始对话'}}
+          </view>
+        </view>
+        <view class="coming-soon-badge" wx:if="{{item.comingSoon}}">Soon</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Recent Conversations Section -->
+  <view class="conversations-section">
+    <view class="section-header">
+      <view class="section-title">最近对话</view>
+      <view class="section-action" bindtap="loadRecentConversations" wx:if="{{!isLoading}}">
+        <view class="refresh-icon">↻</view>
+      </view>
+    </view>
+
+    <!-- Loading State -->
+    <view class="loading-state" wx:if="{{isLoading}}">
+      <view class="loading-spinner"></view>
+      <view class="loading-text">加载中...</view>
+    </view>
+
+    <!-- Empty State -->
+    <view class="empty-state" wx:elif="{{recentConversations.length === 0}}">
+      <view class="empty-icon">💬</view>
+      <view class="empty-text">暂无对话记录</view>
+      <view class="empty-desc">选择一个AI助手开始对话吧</view>
+    </view>
+
+    <!-- Conversations List -->
+    <view class="conversations-list" wx:else>
+      <view 
+        wx:for="{{recentConversations}}" 
+        wx:key="id"
+        class="conversation-item"
+        data-conversation="{{item}}"
+        bindtap="onConversationTap"
+      >
+        <view class="conversation-avatar">
+          <view class="avatar-icon">{{item.agentIcon}}</view>
+        </view>
+        <view class="conversation-content">
+          <view class="conversation-header">
+            <view class="conversation-name">{{item.agentName}}</view>
+            <view class="conversation-time">{{item.timestamp}}</view>
+          </view>
+          <view class="conversation-preview">{{item.lastMessage}}</view>
+        </view>
+        <view class="conversation-arrow">
+          <view class="arrow-icon">›</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Bottom Spacer for Tab Bar -->
+  <view class="tab-bar-spacer"></view>
+</view>

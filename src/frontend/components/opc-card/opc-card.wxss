@@ -1,0 +1,185 @@
+/* OPC Card Component */
+.opc-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.opc-card:active {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-md);
+}
+
+/* Online Status */
+.opc-online-status {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 16rpx;
+  height: 16rpx;
+  background: var(--color-success);
+  border-radius: var(--radius-full);
+  border: 2rpx solid var(--color-white);
+}
+
+/* Header */
+.opc-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.opc-avatar-wrapper {
+  position: relative;
+  margin-right: var(--space-3);
+}
+
+.opc-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-200);
+  border: 2rpx solid var(--color-gray-100);
+}
+
+.opc-verified-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 28rpx;
+  height: 28rpx;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid var(--color-white);
+}
+
+.verified-icon {
+  font-size: 16rpx;
+  color: var(--text-inverse);
+  font-weight: var(--font-weight-bold);
+}
+
+.opc-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.opc-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-1);
+}
+
+.opc-name {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.opc-title {
+  display: flex;
+  align-items: center;
+}
+
+.title-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Rating */
+.opc-rating {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.rating-stars {
+  display: flex;
+  align-items: center;
+  margin-right: var(--space-2);
+}
+
+.star {
+  width: 20rpx;
+  height: 20rpx;
+  margin-right: 2rpx;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.star.full {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23FF9633"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>');
+}
+
+.star.half {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="half"><stop offset="50%" stop-color="%23FF9633"/><stop offset="50%" stop-color="%23E0E0E0"/></linearGradient></defs><path fill="url(%23half)" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>');
+}
+
+.star.empty {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23E0E0E0"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>');
+}
+
+.rating-score {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent);
+  margin-right: var(--space-1);
+}
+
+.rating-count {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+/* Skills */
+.opc-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+/* Stats */
+.opc-stats {
+  display: flex;
+  align-items: center;
+  padding-top: var(--space-3);
+  border-top: 1rpx solid var(--color-gray-100);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 40rpx;
+  background: var(--color-gray-200);
+}

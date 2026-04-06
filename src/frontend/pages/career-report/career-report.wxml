@@ -1,0 +1,121 @@
+<view class="career-report-page">
+  <!-- Header -->
+  <view class="report-header">
+    <text class="header-title">职业评估报告</text>
+    <text class="header-date">生成于 {{reportDate}}</text>
+  </view>
+
+  <!-- Loading State -->
+  <view class="loading-state" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在生成报告...</text>
+  </view>
+
+  <!-- Report Content -->
+  <block wx:if="{{!isLoading && report}}">
+    <!-- Career Direction Summary -->
+    <view class="section summary-section">
+      <view class="summary-card">
+        <view class="summary-icon">🎯</view>
+        <view class="summary-content">
+          <text class="summary-label">推荐职业方向</text>
+          <text class="summary-title">{{report.careerDirection}}</text>
+          <text class="summary-desc">{{report.careerDescription}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Skill Radar Chart -->
+    <view class="section radar-section">
+      <view class="section-header">
+        <text class="section-title">技能雷达图</text>
+      </view>
+      <view class="radar-container">
+        <canvas 
+          type="2d" 
+          id="radarCanvas" 
+          class="radar-canvas"
+          bindtouchstart="onCanvasTouch"
+        ></canvas>
+      </view>
+    </view>
+
+    <!-- Skill Scores List -->
+    <view class="section skills-section">
+      <view class="section-header">
+        <text class="section-title">技能评分详情</text>
+      </view>
+      <view class="skills-list">
+        <view 
+          class="skill-item" 
+          wx:for="{{report.skillScores}}" 
+          wx:key="name"
+        >
+          <view class="skill-header">
+            <text class="skill-name">{{item.name}}</text>
+            <text class="skill-score">{{item.score}}分</text>
+          </view>
+          <view class="skill-bar">
+            <view class="skill-progress">
+              <view class="skill-fill" style="width: {{item.score}}%; background: {{item.color}}"></view>
+            </view>
+          </view>
+          <text class="skill-desc">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Recommended Learning Paths -->
+    <view class="section recommendations-section" wx:if="{{report.recommendedCourses.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">推荐学习路径</text>
+      </view>
+      <view class="recommendations-list">
+        <course-card 
+          wx:for="{{report.recommendedCourses}}" 
+          wx:key="id"
+          courseId="{{item.id}}"
+          title="{{item.title}}"
+          coverImage="{{item.coverImage}}"
+          provider="{{item.provider}}"
+          price="{{item.price}}"
+          enrollmentCount="{{item.enrollmentCount}}"
+          rating="{{item.rating}}"
+          category="{{item.category}}"
+          bind:tap="onCourseTap"
+        />
+      </view>
+    </view>
+
+    <!-- Action Buttons -->
+    <view class="action-buttons">
+      <custom-button 
+        text="重新评估" 
+        type="secondary" 
+        size="large"
+        block
+        bindtap="onRetakeAssessment"
+      />
+      <custom-button 
+        text="分享报告" 
+        type="primary" 
+        size="large"
+        block
+        bindtap="onShareReport"
+      />
+    </view>
+  </block>
+
+  <!-- Empty/Error State -->
+  <view class="empty-state" wx:if="{{!isLoading && !report}}">
+    <view class="empty-icon">📋</view>
+    <text class="empty-title">暂无职业报告</text>
+    <text class="empty-desc">完成职业测评后查看你的专属报告</text>
+    <custom-button 
+      text="开始测评" 
+      type="primary" 
+      size="medium"
+      bindtap="onStartAssessment"
+    />
+  </view>
+</view>

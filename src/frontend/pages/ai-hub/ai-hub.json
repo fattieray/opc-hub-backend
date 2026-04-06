@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "智能助手",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "chat-bubble": "/components/chat-bubble/chat-bubble",
+    "quick-reply": "/components/quick-reply/quick-reply"
+  }
+}

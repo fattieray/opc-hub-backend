@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "需求详情",
+  "usingComponents": {
+    "tag": "/components/tag/tag",
+    "modal": "/components/modal/modal",
+    "empty-state": "/components/empty-state/empty-state",
+    "skeleton-loading": "/components/skeleton-loading/skeleton-loading"
+  }
+}

@@ -1,0 +1,124 @@
+<!-- Group Buy Vote Page -->
+<view class="vote-page">
+  <!-- Header -->
+  <view class="vote-header">
+    <text class="header-title">{{groupBuy.title}}</text>
+    <view class="deadline-row">
+      <text class="deadline-icon">⏰</text>
+      <text class="deadline-text">投票截止: {{deadlineText}}</text>
+    </view>
+  </view>
+
+  <!-- Loading State -->
+  <view class="loading-state" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- Instructor Cards -->
+  <view class="instructors-list" wx:if="{{!isLoading && instructors.length > 0}}">
+    <view 
+      class="instructor-card {{item.hasVoted ? 'voted' : ''}}"
+      wx:for="{{instructors}}" 
+      wx:key="id"
+    >
+      <!-- Instructor Header -->
+      <view class="instructor-header">
+        <image 
+          class="instructor-avatar" 
+          src="{{item.avatar || '/assets/icons/default-avatar.png'}}" 
+          mode="aspectFill"
+        />
+        <view class="instructor-info">
+          <view class="instructor-name-row">
+            <text class="instructor-name">{{item.name}}</text>
+            <tag 
+              wx:if="{{item.isVerified}}"
+              type="status" 
+              text="已认证" 
+              color="green"
+            />
+          </view>
+          <view class="instructor-stats">
+            <text class="stat-item">⭐ {{item.rating}}</text>
+            <text class="stat-item">{{item.completedOrders}}单</text>
+            <text class="stat-item">{{item.experience}}年经验</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Credentials -->
+      <view class="credentials-section" wx:if="{{item.credentials.length > 0}}">
+        <text class="section-label">资质证书</text>
+        <view class="credentials-list">
+          <tag 
+            wx:for="{{item.credentials}}" 
+            wx:key="index"
+            type="skill" 
+            text="{{item}}" 
+            color="gray"
+          />
+        </view>
+      </view>
+
+      <!-- Proposal -->
+      <view class="proposal-section">
+        <text class="section-label">教学方案</text>
+        <text class="proposal-text">{{item.proposal}}</text>
+      </view>
+
+      <!-- Price & Timeline -->
+      <view class="offer-row">
+        <view class="offer-item">
+          <text class="offer-label">报价</text>
+          <text class="offer-price">¥{{item.price}}/人</text>
+        </view>
+        <view class="offer-item">
+          <text class="offer-label">周期</text>
+          <text class="offer-value">{{item.timeline}}</text>
+        </view>
+      </view>
+
+      <!-- Vote Tally Bar -->
+      <view class="vote-tally">
+        <view class="tally-bar">
+          <view class="tally-approve" style="width: {{item.approvePercent}}%;"></view>
+        </view>
+        <view class="tally-info">
+          <text class="tally-approve-text">赞成 {{item.approveCount}}</text>
+          <text class="tally-reject-text">反对 {{item.rejectCount}}</text>
+        </view>
+      </view>
+
+      <!-- Vote Buttons -->
+      <view class="vote-buttons" wx:if="{{!item.hasVoted}}">
+        <view 
+          class="vote-btn reject" 
+          bindtap="onVote"
+          data-id="{{item.id}}"
+          data-vote="reject"
+        >
+          <text class="vote-btn-text">反对</text>
+        </view>
+        <view 
+          class="vote-btn approve" 
+          bindtap="onVote"
+          data-id="{{item.id}}"
+          data-vote="approve"
+        >
+          <text class="vote-btn-text">赞成</text>
+        </view>
+      </view>
+      <view class="voted-badge" wx:else>
+        <text class="voted-badge-text">{{item.myVote === 'approve' ? '已赞成' : '已反对'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Empty State -->
+  <view class="empty-state" wx:if="{{!isLoading && instructors.length === 0}}">
+    <text class="empty-icon">😅</text>
+    <text class="empty-title">暂无讲师申请</text>
+    <text class="empty-desc">还没有讲师申请，请稍后再来</text>
+  </view>
+</view>

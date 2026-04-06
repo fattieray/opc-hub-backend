@@ -1,0 +1,114 @@
+<!-- Assessment Chat Page -->
+<view class="assessment-chat-page">
+  <!-- Custom Navigation Bar -->
+  <navigation-bar 
+    title="AI职业评估" 
+    showBack="{{true}}"
+    bind:back="onBackTap"
+  />
+
+  <!-- Step Indicator -->
+  <view class="step-indicator-wrapper" style="padding-top: {{statusBarHeight + 88}}px;">
+    <step-indicator 
+      steps="{{stageNames}}" 
+      currentStep="{{currentStage}}"
+      orientation="horizontal"
+    />
+  </view>
+
+  <!-- Chat Area -->
+  <scroll-view 
+    class="chat-container"
+    scroll-y="{{true}}"
+    scroll-into-view="{{scrollToView}}"
+    scroll-with-animation="{{true}}"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+  >
+    <view class="chat-content">
+      <!-- Welcome Message -->
+      <view class="welcome-message" wx:if="{{messages.length === 0}}">
+        <view class="welcome-icon">👋</view>
+        <view class="welcome-text">欢迎来到AI职业评估</view>
+        <view class="welcome-desc">我将通过5个阶段了解你的背景、技能、兴趣和目标</view>
+      </view>
+
+      <!-- Messages -->
+      <view 
+        wx:for="{{messages}}" 
+        wx:key="id"
+        id="{{item.id}}"
+        class="message-wrapper"
+      >
+        <chat-bubble
+          type="{{item.type}}"
+          content="{{item.content}}"
+          timestamp="{{item.timestamp}}"
+          showTimestamp="{{true}}"
+          agentName="{{item.type === 'agent' ? '职业规划助手' : ''}}"
+          agentAvatar="/assets/icons/ai-avatar.png"
+        />
+      </view>
+
+      <!-- Typing Indicator -->
+      <view class="message-wrapper" wx:if="{{isLoading}}">
+        <chat-bubble
+          type="agent"
+          content=""
+          loading="{{true}}"
+          agentName="职业规划助手"
+          agentAvatar="/assets/icons/ai-avatar.png"
+        />
+      </view>
+
+      <!-- Completion Card -->
+      <view class="completion-card card" wx:if="{{isComplete}}">
+        <view class="completion-icon">🎉</view>
+        <view class="completion-title">评估完成！</view>
+        <view class="completion-desc">你的职业评估报告已生成</view>
+        <custom-button 
+          text="查看报告" 
+          type="primary" 
+          size="medium"
+          bind:tap="onViewReport"
+        />
+      </view>
+
+      <!-- Bottom Spacer -->
+      <view class="chat-bottom-spacer"></view>
+    </view>
+  </scroll-view>
+
+  <!-- Quick Replies -->
+  <view class="quick-replies-wrapper" wx:if="{{showQuickReplies && !isComplete}}">
+    <quick-reply
+      options="{{quickReplyOptions}}"
+      bind:select="onQuickReplySelect"
+    />
+  </view>
+
+  <!-- Input Bar -->
+  <view class="input-bar" wx:if="{{!isComplete}}">
+    <view class="input-wrapper">
+      <input
+        class="chat-input"
+        type="text"
+        placeholder="请输入你的回答..."
+        value="{{inputValue}}"
+        disabled="{{isLoading}}"
+        bindinput="onInputChange"
+        bindconfirm="onInputConfirm"
+        confirm-type="send"
+      />
+    </view>
+    <view 
+      class="send-btn {{inputValue.trim() ? 'send-btn-active' : ''}} {{isLoading ? 'send-btn-disabled' : ''}}"
+      bindtap="onSendTap"
+    >
+      <view class="send-icon"></view>
+    </view>
+  </view>
+
+  <!-- Safe Area Bottom -->
+  <view class="safe-area-bottom"></view>
+</view>

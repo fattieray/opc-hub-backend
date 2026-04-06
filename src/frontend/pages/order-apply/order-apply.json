@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "申请接单",
+  "usingComponents": {
+    "tag": "/components/tag/tag",
+    "file-upload": "/components/file-upload/file-upload",
+    "modal": "/components/modal/modal",
+    "skeleton-loading": "/components/skeleton-loading/skeleton-loading"
+  }
+}

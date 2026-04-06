@@ -1,0 +1,62 @@
+<view class="course-card" bindtap="onTap">
+  <!-- Cover Image -->
+  <view class="course-cover-wrapper">
+    <image 
+      class="course-cover" 
+      src="{{coverImage || '/assets/icons/course-default.png'}}" 
+      mode="aspectFill"
+      binderror="onImageError"
+    />
+    <!-- Category Tag -->
+    <view class="course-category-tag" wx:if="{{category}}">
+      <tag type="category" text="{{category}}" color="coral"/>
+    </view>
+    <!-- Enrolled Badge -->
+    <view class="course-enrolled-badge" wx:if="{{isEnrolled}}">
+      <text class="enrolled-text">已报名</text>
+    </view>
+  </view>
+  
+  <!-- Content -->
+  <view class="course-content">
+    <!-- Title -->
+    <view class="course-title">{{title}}</view>
+    
+    <!-- Provider -->
+    <view class="course-provider">
+      <text class="provider-text">{{provider}}</text>
+    </view>
+    
+    <!-- Rating & Enrollment -->
+    <view class="course-stats">
+      <!-- Rating Stars -->
+      <view class="course-rating" wx:if="{{rating > 0}}">
+        <block wx:for="{{displayRating}}" wx:key="index">
+          <view class="star {{item}}"></view>
+        </block>
+        <text class="rating-text">{{rating}}</text>
+      </view>
+      
+      <!-- Enrollment Count -->
+      <view class="course-enrollment">
+        <text class="enrollment-text">{{formattedEnrollment}}人已学</text>
+      </view>
+    </view>
+    
+    <!-- Progress Bar (if enrolled) -->
+    <view class="course-progress" wx:if="{{isEnrolled && progress > 0}}">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progress}}%"></view>
+      </view>
+      <text class="progress-text">已学{{progress}}%</text>
+    </view>
+    
+    <!-- Footer: Price -->
+    <view class="course-footer">
+      <view class="course-price">
+        <text class="price-current {{isFree ? 'price-free' : 'price-paid'}}">{{formattedPrice}}</text>
+        <text class="price-original" wx:if="{{originalPrice && originalPrice > price}}">{{formattedOriginalPrice}}</text>
+      </view>
+    </view>
+  </view>
+</view>

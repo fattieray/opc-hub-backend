@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "拼团详情",
+  "usingComponents": {
+    "tag": "/components/tag/tag",
+    "progress-bar": "/components/progress-bar/progress-bar",
+    "custom-button": "/components/custom-button/custom-button"
+  }
+}

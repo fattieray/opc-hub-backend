@@ -1,0 +1,116 @@
+/* Bottom Sheet Component */
+.bottom-sheet-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-overlay);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-normal) var(--ease-default),
+              visibility var(--duration-normal) var(--ease-default);
+}
+
+.bottom-sheet-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.bottom-sheet-container {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-card);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: var(--shadow-xl);
+  transform: translateY(100%);
+  transition: transform var(--duration-slow) var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+}
+
+.bottom-sheet-overlay.visible .bottom-sheet-container {
+  transform: translateY(0);
+}
+
+/* Handle Bar */
+.bottom-sheet-handle {
+  width: 64rpx;
+  height: 8rpx;
+  background: var(--color-gray-300);
+  border-radius: var(--radius-full);
+  margin: var(--space-3) auto var(--space-2);
+}
+
+/* Header */
+.bottom-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  border-bottom: 1rpx solid var(--color-gray-100);
+}
+
+.bottom-sheet-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.bottom-sheet-close {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-100);
+}
+
+.bottom-sheet-close:active {
+  background: var(--color-gray-200);
+}
+
+.close-icon {
+  width: 24rpx;
+  height: 24rpx;
+  position: relative;
+}
+
+.close-icon::before,
+.close-icon::after {
+  content: '';
+  position: absolute;
+  width: 20rpx;
+  height: 3rpx;
+  background: var(--text-secondary);
+  border-radius: 2rpx;
+  top: 50%;
+  left: 50%;
+}
+
+.close-icon::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.close-icon::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Content */
+.bottom-sheet-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Safe Area */
+.bottom-sheet-container::after {
+  content: '';
+  display: block;
+  height: constant(safe-area-inset-bottom);
+  height: env(safe-area-inset-bottom);
+}

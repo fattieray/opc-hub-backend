@@ -1,0 +1,136 @@
+/* Input Field Component */
+.input-field {
+  width: 100%;
+}
+
+/* Label */
+.input-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.input-required {
+  color: var(--color-error);
+  margin-left: var(--space-1);
+}
+
+/* Input Container */
+.input-container {
+  display: flex;
+  align-items: center;
+  height: 96rpx;
+  background: var(--bg-card);
+  border: 2rpx solid var(--color-gray-300);
+  border-radius: var(--radius-md);
+  padding: 0 var(--space-4);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+/* Input States */
+.input-container:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4rpx var(--color-primary-bg);
+}
+
+.input-error .input-container {
+  border-color: var(--color-error);
+  background: var(--color-error-bg);
+}
+
+.input-error .input-container:focus-within {
+  box-shadow: 0 0 0 4rpx var(--color-error-bg);
+}
+
+.input-disabled .input-container {
+  background: var(--color-gray-100);
+  border-color: var(--color-gray-200);
+}
+
+/* Input Element */
+.input-element {
+  flex: 1;
+  height: 100%;
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.input-placeholder {
+  color: var(--text-tertiary);
+}
+
+.input-disabled .input-element {
+  color: var(--text-tertiary);
+}
+
+/* Icons */
+.input-icon {
+  width: 40rpx;
+  height: 40rpx;
+  flex-shrink: 0;
+}
+
+.input-icon-left {
+  margin-right: var(--space-3);
+}
+
+.input-icon-right {
+  margin-left: var(--space-3);
+}
+
+/* Clear Button */
+.input-clear {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: var(--space-2);
+  flex-shrink: 0;
+}
+
+.clear-icon {
+  width: 32rpx;
+  height: 32rpx;
+  background: var(--color-gray-400);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.clear-line {
+  position: absolute;
+  width: 16rpx;
+  height: 2rpx;
+  background: var(--color-white);
+  border-radius: 1rpx;
+}
+
+.clear-line:first-child {
+  transform: rotate(45deg);
+}
+
+.clear-line:last-child {
+  transform: rotate(-45deg);
+}
+
+/* Error Message */
+.input-error-message {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+  margin-top: var(--space-2);
+}
+
+/* Character Count */
+.input-count {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  text-align: right;
+  margin-top: var(--space-2);
+}

@@ -1,0 +1,107 @@
+<!-- Check-in Submit Page -->
+<view class="checkin-submit-page">
+  <!-- Today's Status Card -->
+  <view class="status-card">
+    <view class="status-header">
+      <text class="status-title">今日打卡状态</text>
+      <view class="status-badge {{hasCheckedIn ? 'done' : 'pending'}}">
+        <text class="status-badge-text">{{hasCheckedIn ? '✓ 已完成' : '⬜ 未打卡'}}</text>
+      </view>
+    </view>
+    <view class="streak-display">
+      <text class="streak-icon">🔥</text>
+      <text class="streak-text">连续打卡</text>
+      <text class="streak-count">{{streak}}</text>
+      <text class="streak-unit">天</text>
+    </view>
+  </view>
+
+  <!-- Study Log Input -->
+  <view class="section study-log-section">
+    <view class="section-title">
+      <text class="title-icon">📝</text>
+      <text class="title-text">学习日志</text>
+    </view>
+    <textarea
+      class="study-textarea"
+      placeholder="今天学了什么？记录你的学习内容..."
+      value="{{notes}}"
+      bindinput="onNotesInput"
+      disabled="{{hasCheckedIn}}"
+      maxlength="500"
+    />
+    <view class="textarea-counter">
+      <text class="counter-text">{{notes.length}}/500</text>
+    </view>
+  </view>
+
+  <!-- Photo Upload Area -->
+  <view class="section upload-section">
+    <view class="section-title">
+      <text class="title-icon">📷</text>
+      <text class="title-text">学习证明（选填）</text>
+    </view>
+    <view class="upload-area" bindtap="onChooseImage" wx:if="{{!hasCheckedIn && photos.length === 0}}">
+      <text class="upload-icon">📸</text>
+      <text class="upload-text">点击上传学习截图或照片</text>
+    </view>
+    <view class="photo-grid" wx:if="{{photos.length > 0}}">
+      <view class="photo-item" wx:for="{{photos}}" wx:key="index">
+        <image class="photo-preview" src="{{item}}" mode="aspectFill" />
+        <view class="photo-remove" bindtap="onRemovePhoto" data-index="{{index}}" wx:if="{{!hasCheckedIn}}">
+          <text class="remove-icon">×</text>
+        </view>
+      </view>
+      <view class="photo-add" bindtap="onChooseImage" wx:if="{{!hasCheckedIn && photos.length < 3}}">
+        <text class="add-icon">+</text>
+        <text class="add-text">添加</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Calendar Heatmap -->
+  <view class="section calendar-section">
+    <view class="section-title">
+      <text class="title-icon">📅</text>
+      <text class="title-text">打卡日历（近30天）</text>
+    </view>
+    <view class="calendar-weekdays">
+      <text class="weekday-label" wx:for="{{weekdays}}" wx:key="index">{{item}}</text>
+    </view>
+    <view class="calendar-grid">
+      <view 
+        class="calendar-day {{item.status}}" 
+        wx:for="{{calendarDays}}" 
+        wx:key="date"
+      >
+        <view class="day-dot"></view>
+      </view>
+    </view>
+    <view class="calendar-legend">
+      <view class="legend-item">
+        <view class="legend-dot checked"></view>
+        <text class="legend-text">已打卡</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot missed"></view>
+        <text class="legend-text">未打卡</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Check-in Rule Reminder -->
+  <view class="rule-reminder">
+    <text class="reminder-icon">⚠️</text>
+    <text class="reminder-text">打卡规则：每{{ruleFrequency}}至少打卡 {{ruleCount}} 次</text>
+  </view>
+
+  <!-- Bottom Padding -->
+  <view class="bottom-padding"></view>
+</view>
+
+<!-- Bottom Action Bar -->
+<view class="bottom-bar safe-area-bottom">
+  <view class="submit-btn {{hasCheckedIn ? 'disabled' : ''}}" bindtap="onSubmit">
+    <text class="submit-btn-text">{{hasCheckedIn ? '今日已打卡' : '提交打卡'}}</text>
+  </view>
+</view>

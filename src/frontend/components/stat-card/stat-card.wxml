@@ -1,0 +1,25 @@
+<view class="stat-card stat-theme-{{theme}}" bindtap="onTap">
+  <!-- Icon (if provided) -->
+  <view wx:if="{{icon}}" class="stat-icon">
+    <image wx:if="{{icon.indexOf('/') > -1}}" class="icon-image" src="{{icon}}" mode="aspectFit"/>
+    <text wx:else class="icon-text">{{icon}}</text>
+  </view>
+  
+  <!-- Main Content -->
+  <view class="stat-content">
+    <!-- Value Row -->
+    <view class="stat-value-row">
+      <text class="stat-value">{{formattedValue}}</text>
+      <text wx:if="{{unit}}" class="stat-unit">{{unit}}</text>
+    </view>
+    
+    <!-- Label -->
+    <view class="stat-label">{{label}}</view>
+    
+    <!-- Trend Indicator -->
+    <view wx:if="{{showTrend}}" class="stat-trend {{trendClass}}">
+      <text class="trend-icon">{{trendIcon}}</text>
+      <text class="trend-value">{{trendValue}}</text>
+    </view>
+  </view>
+</view>

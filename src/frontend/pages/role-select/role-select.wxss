@@ -1,0 +1,132 @@
+/* Role Select Page Styles */
+.role-select-page {
+  min-height: 100vh;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Content */
+.role-content {
+  flex: 1;
+  padding: calc(44px + var(--space-8)) var(--space-6) var(--space-6);
+}
+
+/* Title Section */
+.title-section {
+  text-align: center;
+  margin-bottom: var(--space-10);
+}
+
+.main-title {
+  display: block;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.sub-title {
+  display: block;
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+}
+
+/* Role Cards */
+.role-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.role-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  align-items: center;
+  border: 4rpx solid transparent;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--duration-normal) var(--ease-default);
+  position: relative;
+}
+
+.role-card:active {
+  transform: scale(0.98);
+}
+
+.role-selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4rpx var(--color-primary-bg), var(--shadow-md);
+}
+
+/* Card Icon */
+.card-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--space-5);
+  flex-shrink: 0;
+}
+
+.learner-icon {
+  background: var(--color-secondary-bg);
+}
+
+.enterprise-icon {
+  background: var(--color-primary-bg);
+}
+
+.icon-inner {
+  font-size: 56rpx;
+}
+
+/* Card Content */
+.card-content {
+  flex: 1;
+}
+
+.card-title {
+  display: block;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.card-desc {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Card Check */
+.card-check {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: 40rpx;
+  height: 40rpx;
+  background: var(--color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check-icon {
+  color: var(--text-inverse);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Bottom Action */
+.bottom-action {
+  padding: var(--space-4) var(--space-6);
+  background: var(--bg-card);
+  border-top: 1rpx solid var(--color-gray-200);
+}

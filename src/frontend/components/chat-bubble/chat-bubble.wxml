@@ -1,0 +1,31 @@
+<view class="chat-bubble bubble-{{type}} {{showTimestamp ? 'with-timestamp' : ''}}">
+  <!-- Agent Avatar (left side) -->
+  <view wx:if="{{type === 'agent'}}" class="bubble-avatar">
+    <image class="avatar-image" src="{{agentAvatar || '/assets/icons/ai-avatar.png'}}" mode="aspectFill"/>
+  </view>
+  
+  <!-- Message Content -->
+  <view class="bubble-content">
+    <!-- Agent Name -->
+    <view wx:if="{{type === 'agent' && agentName}}" class="agent-name">
+      {{agentName}}
+    </view>
+    
+    <!-- Message Bubble -->
+    <view class="bubble-message">
+      <text class="message-text" user-select>{{content}}</text>
+      
+      <!-- Loading dots for typing indicator -->
+      <view wx:if="{{loading}}" class="typing-indicator">
+        <view class="typing-dot"></view>
+        <view class="typing-dot"></view>
+        <view class="typing-dot"></view>
+      </view>
+    </view>
+    
+    <!-- Timestamp -->
+    <view wx:if="{{showTimestamp && timestamp}}" class="bubble-timestamp">
+      {{timestamp}}
+    </view>
+  </view>
+</view>

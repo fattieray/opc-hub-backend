@@ -1,0 +1,82 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/role-select/role-select",
+    "pages/home/home",
+    "pages/learning-hub/learning-hub",
+    "pages/order-hall/order-hall",
+    "pages/ai-hub/ai-hub",
+    "pages/profile/profile",
+    "pages/assessment-entry/assessment-entry",
+    "pages/assessment-chat/assessment-chat",
+    "pages/career-report/career-report",
+    "pages/my-courses/my-courses",
+    "pages/course-detail/course-detail",
+    "pages/video-player/video-player",
+    "pages/order-detail/order-detail",
+    "pages/my-orders/my-orders",
+    "pages/order-progress/order-progress",
+    "pages/demand-submit/demand-submit",
+    "pages/enterprise-mgmt/enterprise-mgmt",
+    "pages/order-apply/order-apply",
+    "pages/ai-chat/ai-chat",
+    "pages/message-center/message-center",
+    "pages/search/search",
+    "pages/settings/settings",
+    "pages/group-buy-create/group-buy-create",
+    "pages/group-buy-detail/group-buy-detail",
+    "pages/group-buy-vote/group-buy-vote",
+    "pages/checkin-submit/checkin-submit",
+    "pages/attendance-report/attendance-report",
+    "pages/payment-checkout/payment-checkout",
+    "pages/payment-history/payment-history"
+  ],
+  "tabBar": {
+    "color": "#9E9E9E",
+    "selectedColor": "#FF4059",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "发现",
+        "iconPath": "assets/icons/tab-home.png",
+        "selectedIconPath": "assets/icons/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/learning-hub/learning-hub",
+        "text": "学习",
+        "iconPath": "assets/icons/tab-learn.png",
+        "selectedIconPath": "assets/icons/tab-learn-active.png"
+      },
+      {
+        "pagePath": "pages/order-hall/order-hall",
+        "text": "订单",
+        "iconPath": "assets/icons/tab-order.png",
+        "selectedIconPath": "assets/icons/tab-order-active.png"
+      },
+      {
+        "pagePath": "pages/ai-hub/ai-hub",
+        "text": "智能助手",
+        "iconPath": "assets/icons/tab-ai.png",
+        "selectedIconPath": "assets/icons/tab-ai-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/icons/tab-profile.png",
+        "selectedIconPath": "assets/icons/tab-profile-active.png"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "OPC Hub",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAFAFA",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

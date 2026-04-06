@@ -1,0 +1,105 @@
+<view class="my-courses-page">
+  <!-- Tab Bar -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{activeTab === 'in_progress' ? 'active' : ''}}" 
+      bindtap="onTabChange"
+      data-tab="in_progress"
+    >
+      <text class="tab-text">进行中</text>
+      <view class="tab-badge" wx:if="{{inProgressCount > 0}}">{{inProgressCount}}</view>
+      <view class="tab-indicator" wx:if="{{activeTab === 'in_progress'}}"></view>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'completed' ? 'active' : ''}}" 
+      bindtap="onTabChange"
+      data-tab="completed"
+    >
+      <text class="tab-text">已完成</text>
+      <view class="tab-badge" wx:if="{{completedCount > 0}}">{{completedCount}}</view>
+      <view class="tab-indicator" wx:if="{{activeTab === 'completed'}}"></view>
+    </view>
+  </view>
+
+  <!-- Course List -->
+  <view class="course-list">
+    <!-- Loading State -->
+    <view class="loading-state" wx:if="{{isLoading && courses.length === 0}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- Empty State -->
+    <view class="empty-state" wx:if="{{!isLoading && courses.length === 0}}">
+      <view class="empty-icon">{{activeTab === 'in_progress' ? '📚' : '🎓'}}</view>
+      <text class="empty-title">{{activeTab === 'in_progress' ? '暂无进行中的课程' : '还没有完成任何课程'}}</text>
+      <text class="empty-desc">{{activeTab === 'in_progress' ? '去首页发现感兴趣的课程吧' : '继续学习，完成你的第一门课程'}}</text>
+      <custom-button 
+        wx:if="{{activeTab === 'in_progress'}}"
+        text="浏览课程" 
+        type="primary" 
+        size="medium"
+        bindtap="onBrowseCourses"
+      />
+    </view>
+
+    <!-- Course Items -->
+    <view class="course-items" wx:if="{{!isLoading && courses.length > 0}}">
+      <view 
+        class="course-item" 
+        wx:for="{{courses}}" 
+        wx:key="id"
+        bindtap="onCourseTap"
+        data-course-id="{{item.id}}"
+      >
+        <!-- Cover Image -->
+        <view class="item-cover-wrapper">
+          <image 
+            class="item-cover" 
+            src="{{item.coverImage || '/assets/icons/course-default.png'}}" 
+            mode="aspectFill"
+          />
+          <view class="item-status-badge" wx:if="{{item.isCompleted}}">
+            <text class="status-text">已完成</text>
+          </view>
+        </view>
+
+        <!-- Course Info -->
+        <view class="item-info">
+          <text class="item-title">{{item.title}}</text>
+          <text class="item-provider">{{item.provider}}</text>
+          
+          <!-- Progress -->
+          <view class="item-progress">
+            <progress-bar 
+              percent="{{item.progress}}" 
+              height="8"
+              color="{{item.isCompleted ? '#22C55E' : '#FF4059'}}"
+              showLabel="{{false}}"
+            />
+            <text class="progress-text">{{item.progress}}%</text>
+          </view>
+          
+          <!-- Meta Info -->
+          <view class="item-meta">
+            <text class="meta-text" wx:if="{{item.lastAccessedAt}}">最近学习: {{item.lastAccessedText}}</text>
+            <text class="meta-text" wx:else>尚未开始学习</text>
+          </view>
+        </view>
+
+        <!-- Continue Button -->
+        <view class="item-action">
+          <view class="continue-btn {{item.isCompleted ? 'completed' : ''}}">
+            <text class="continue-text">{{item.isCompleted ? '复习' : '继续'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Load More -->
+    <view class="load-more" wx:if="{{courses.length > 0}}">
+      <view class="load-more-spinner" wx:if="{{isLoadingMore}}"></view>
+      <text class="load-more-text">{{isLoadingMore ? '加载中...' : (hasMore ? '上拉加载更多' : '已经到底了')}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,114 @@
+<!-- Order Apply Page - H1 -->
+<view class="order-apply-page">
+  <!-- Loading State -->
+  <block wx:if="{{isLoading}}">
+    <view class="skeleton-container">
+      <skeleton-loading type="detail"/>
+    </view>
+  </block>
+
+  <!-- Content -->
+  <block wx:else>
+    <scroll-view class="apply-container" scroll-y>
+      <!-- Order Summary -->
+      <view class="order-summary-card">
+        <view class="summary-title">{{order.title}}</view>
+        <view class="summary-tags">
+          <tag type="category" text="{{order.category}}" color="coral"/>
+        </view>
+        <view class="summary-info">
+          <view class="info-item">
+            <text class="info-label">预算</text>
+            <text class="info-value budget">{{formattedBudget}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">周期</text>
+            <text class="info-value">{{order.timeline}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Application Form -->
+      <view class="form-card">
+        <view class="form-title">申请信息</view>
+        
+        <!-- 申请说明 -->
+        <view class="form-item">
+          <view class="form-label">申请说明 <text class="required">*</text></view>
+          <textarea 
+            class="form-textarea"
+            placeholder="请介绍您的相关经验、能力优势，以及为什么适合此项目..."
+            value="{{formData.note}}"
+            bindinput="onNoteInput"
+            maxlength="500"
+          />
+          <view class="char-count">{{formData.note.length}}/500</view>
+        </view>
+        
+        <!-- 报价 -->
+        <view class="form-item">
+          <view class="form-label">报价 <text class="required">*</text></view>
+          <view class="price-input-wrapper">
+            <text class="currency">¥</text>
+            <input 
+              class="price-input"
+              type="digit"
+              placeholder="请输入您的报价"
+              value="{{formData.quote}}"
+              bindinput="onQuoteInput"
+            />
+          </view>
+          <view class="price-hint">参考预算：{{formattedBudget}}</view>
+        </view>
+        
+        <!-- 预计工期 -->
+        <view class="form-item">
+          <view class="form-label">预计工期 <text class="required">*</text></view>
+          <picker 
+            mode="selector"
+            range="{{durationOptions}}"
+            value="{{durationIndex}}"
+            bindchange="onDurationChange"
+          >
+            <view class="picker-value {{formData.duration ? '' : 'placeholder'}}">
+              {{formData.duration || '请选择预计工期'}}
+              <text class="picker-arrow">›</text>
+            </view>
+          </picker>
+        </view>
+        
+        <!-- 相关作品 -->
+        <view class="form-item">
+          <view class="form-label">相关作品/案例</view>
+          <file-upload 
+            id="portfolioUpload"
+            accept="all"
+            max-count="5"
+            upload-text="上传作品"
+            bind:change="onFilesChange"
+          />
+          <view class="form-hint">可上传图片、PDF等格式的作品案例</view>
+        </view>
+      </view>
+      
+      <view class="bottom-padding"></view>
+    </scroll-view>
+
+    <!-- Submit Button -->
+    <view class="submit-bar safe-area-bottom">
+      <view class="submit-btn {{canSubmit ? '' : 'disabled'}}" bindtap="onSubmit">
+        提交申请
+      </view>
+    </view>
+  </block>
+</view>
+
+<!-- Confirm Modal -->
+<modal 
+  visible="{{showConfirmModal}}"
+  title="确认申请"
+  content="确定要提交申请吗？"
+  confirmText="确认提交"
+  bind:confirm="confirmSubmit"
+  bind:cancel="cancelSubmit"
+/>

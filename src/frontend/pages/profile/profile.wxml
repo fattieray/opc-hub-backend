@@ -1,0 +1,84 @@
+<view class="profile-page">
+  <!-- User Info Section -->
+  <view class="user-info-section">
+    <view class="user-info-card">
+      <!-- Avatar -->
+      <view class="user-avatar-wrapper">
+        <image 
+          class="user-avatar" 
+          src="{{userInfo.avatar || '/assets/icons/default-avatar.png'}}" 
+          mode="aspectFill"
+        />
+        <view class="role-badge">{{roleName}}</view>
+      </view>
+      
+      <!-- User Details -->
+      <view class="user-details">
+        <text class="user-name">{{userInfo.nickname || '用户昵称'}}</text>
+        <text wx:if="{{memberSince}}" class="member-since">加入于 {{memberSince}}</text>
+      </view>
+      
+      <!-- Edit Button -->
+      <view class="edit-btn" bindtap="onEditProfile">
+        <text class="edit-text">编辑资料</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Stats Section -->
+  <view class="stats-section">
+    <view class="stats-row">
+      <stat-card 
+        wx:for="{{statsConfig}}" 
+        wx:key="key"
+        label="{{item.label}}"
+        value="{{stats[item.key]}}"
+        unit="{{item.unit}}"
+        icon="{{item.icon}}"
+        theme="{{item.theme}}"
+        bind:tap="onStatTap"
+      />
+    </view>
+  </view>
+
+  <!-- Quick Actions Grid -->
+  <view class="actions-section">
+    <view class="section-title">快捷入口</view>
+    <view class="actions-grid">
+      <view 
+        wx:for="{{quickActions}}" 
+        wx:key="key"
+        class="action-item"
+        data-url="{{item.url}}"
+        bindtap="onQuickActionTap"
+      >
+        <view class="action-icon">{{item.icon}}</view>
+        <text class="action-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Skills Section -->
+  <view class="skills-section" wx:if="{{skills.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">我的技能</text>
+      <text class="skills-count">{{skills.length}}个</text>
+    </view>
+    <view class="skills-list">
+      <tag 
+        wx:for="{{skills}}" 
+        wx:key="*this"
+        text="{{item}}"
+        type="skill"
+        color="coral"
+        data-skill="{{item}}"
+        bind:tap="onSkillTap"
+      />
+    </view>
+  </view>
+
+  <!-- Loading State -->
+  <view wx:if="{{loading}}" class="loading-overlay">
+    <view class="loading-spinner"></view>
+  </view>
+</view>

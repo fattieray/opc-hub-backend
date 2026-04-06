@@ -1,0 +1,187 @@
+/* Course Card Component */
+.course-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-card:active {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-md);
+}
+
+/* Cover Image */
+.course-cover-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 aspect ratio */
+  overflow: hidden;
+}
+
+.course-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.course-category-tag {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+}
+
+.course-enrolled-badge {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  background: var(--color-success);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.enrolled-text {
+  font-size: var(--font-size-xs);
+  color: var(--text-inverse);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Content */
+.course-content {
+  padding: var(--space-3);
+}
+
+/* Title */
+.course-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--space-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Provider */
+.course-provider {
+  margin-bottom: var(--space-2);
+}
+
+.provider-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+/* Stats */
+.course-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+/* Rating */
+.course-rating {
+  display: flex;
+  align-items: center;
+}
+
+.star {
+  width: 20rpx;
+  height: 20rpx;
+  margin-right: 2rpx;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.star.full {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23FF9633"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>');
+}
+
+.star.half {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="half"><stop offset="50%" stop-color="%23FF9633"/><stop offset="50%" stop-color="%23E0E0E0"/></linearGradient></defs><path fill="url(%23half)" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>');
+}
+
+.star.empty {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23E0E0E0"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>');
+}
+
+.rating-text {
+  font-size: var(--font-size-xs);
+  color: var(--color-accent);
+  margin-left: var(--space-1);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Enrollment */
+.enrollment-text {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+/* Progress */
+.course-progress {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.progress-bar {
+  flex: 1;
+  height: 6rpx;
+  background: var(--color-gray-200);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-right: var(--space-2);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: var(--font-size-xs);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Footer & Price */
+.course-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.course-price {
+  display: flex;
+  align-items: center;
+}
+
+.price-current {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.price-current.price-free {
+  color: var(--color-success);
+}
+
+.price-current.price-paid {
+  color: var(--color-primary);
+}
+
+.price-original {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+  margin-left: var(--space-2);
+}

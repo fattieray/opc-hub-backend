@@ -1,0 +1,19 @@
+<scroll-view 
+  class="quick-reply-container"
+  scroll-x="true"
+  scroll-with-animation="true"
+  show-scrollbar="false"
+>
+  <view class="quick-reply-list">
+    <view 
+      wx:for="{{options}}"
+      wx:key="index"
+      class="quick-reply-chip {{selectedIndex === index ? 'chip-selected' : ''}}"
+      data-index="{{index}}"
+      data-value="{{item.value}}"
+      bindtap="onChipTap"
+    >
+      {{item.label}}
+    </view>
+  </view>
+</scroll-view>

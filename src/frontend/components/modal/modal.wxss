@@ -1,0 +1,114 @@
+/* Modal Component */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-overlay);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-normal) var(--ease-default),
+              visibility var(--duration-normal) var(--ease-default);
+}
+
+.modal-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-container {
+  width: 560rpx;
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  transform: scale(0.9);
+  opacity: 0;
+  transition: transform var(--duration-normal) var(--ease-spring),
+              opacity var(--duration-normal) var(--ease-default);
+}
+
+.modal-overlay.visible .modal-container {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Title */
+.modal-title {
+  padding: var(--space-6) var(--space-6) var(--space-3);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  text-align: center;
+  line-height: var(--line-height-tight);
+}
+
+/* Content */
+.modal-content {
+  padding: 0 var(--space-6) var(--space-6);
+  text-align: center;
+}
+
+.modal-content-text {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Actions */
+.modal-actions {
+  display: flex;
+  border-top: 1rpx solid var(--color-gray-200);
+}
+
+.modal-actions.dual .modal-btn {
+  flex: 1;
+}
+
+.modal-actions.single .modal-btn {
+  flex: 1;
+}
+
+.modal-btn {
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  transition: background-color var(--duration-fast) var(--ease-default);
+  position: relative;
+}
+
+.modal-btn-hover {
+  background-color: var(--color-gray-100);
+}
+
+.modal-btn-cancel {
+  color: var(--text-secondary);
+}
+
+.modal-btn-cancel::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rpx;
+  height: 50rpx;
+  background: var(--color-gray-200);
+}
+
+.modal-btn-confirm {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.modal-btn-confirm.modal-btn-danger {
+  color: var(--color-error);
+}
